@@ -1,0 +1,100 @@
+<?php
+$pageTitle  = 'Completar Orden';
+$activeMenu = 'produccion';
+require_once __DIR__ . '/../layout/header.php';
+?>
+<div class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2 align-items-center">
+            <div class="col-sm-6">
+                <h1 class="m-0"><i class="fas fa-check-circle mr-2 text-success"></i> Completar Orden</h1>
+            </div>
+            <div class="col-sm-6 text-right">
+                <a href="index.php?c=produccion&a=index" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left mr-1"></i> Volver
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+<section class="content">
+<div class="container-fluid">
+<div class="row justify-content-center">
+<div class="col-lg-7">
+    <div class="card">
+        <?php if (!empty($error)): ?>
+        <div class="alert alert-danger alert-dismissible fade show mx-3 mt-3">
+            <i class="fas fa-times-circle mr-2"></i><?= htmlspecialchars($error) ?>
+            <button type="button" class="close" data-dismiss="alert"><span>&times;</span></button>
+        </div>
+        <?php endif; ?>
+        <div class="card-header">
+            <h3 class="card-title"><i class="fas fa-industry mr-2"></i><?= htmlspecialchars($orden['numero_orden']) ?></h3>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="info-box bg-light">
+                        <span class="info-box-icon bg-primary"><i class="fas fa-box"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Producto</span>
+                            <span class="info-box-number" style="font-size:1rem;"><?= htmlspecialchars($orden['producto']) ?></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box bg-light">
+                        <span class="info-box-icon bg-warning"><i class="fas fa-weight"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Planificado</span>
+                            <span class="info-box-number"><?= $orden['cantidad_planificada'] ?> kg</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="info-box bg-light">
+                        <span class="info-box-icon bg-info"><i class="fas fa-calendar"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Fecha Inicio</span>
+                            <span class="info-box-number" style="font-size:1rem;"><?= $orden['fecha_inicio'] ?></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label><i class="fas fa-check mr-1 text-success"></i> Cantidad Producida (kg) <span class="text-danger">*</span></label>
+                            <input type="number" name="cantidad_producida" class="form-control"
+                                   step="0.01" min="0" max="<?= $orden['cantidad_planificada'] ?>"
+                                   required value="<?= $orden['cantidad_planificada'] ?>">
+                            <small class="form-text text-muted">Máximo: <?= $orden['cantidad_planificada'] ?> kg</small>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label><i class="fas fa-minus-circle mr-1 text-warning"></i> Merma (kg)</label>
+                            <input type="number" name="merma" class="form-control" step="0.01" min="0" value="0">
+                            <small class="form-text text-muted">Cantidad que no pasó control de calidad.</small>
+                        </div>
+                    </div>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-end">
+                    <a href="index.php?c=produccion&a=index" class="btn btn-secondary mr-2">
+                        <i class="fas fa-times mr-1"></i> Cancelar
+                    </a>
+                    <button type="submit" class="btn btn-success">
+                        <i class="fas fa-check mr-1"></i> Confirmar Producción
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+</section>
+<?php require_once __DIR__ . '/../layout/footer.php'; ?>
