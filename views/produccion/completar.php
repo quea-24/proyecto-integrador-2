@@ -44,11 +44,18 @@ require_once __DIR__ . '/../layout/header.php';
                 </div>
                 <div class="col-md-4">
                     <div class="info-box bg-light">
+<<<<<<< HEAD
                         <span class="info-box-icon bg-warning"><i class="fas fa-weight-hanging"></i></span>
                         <div class="info-box-content">
                             <span class="info-box-text">Harina Ingresada</span>
                             <span class="info-box-number"><?= number_format($orden['cantidad_planificada'], 2) ?> qq</span>
                             <small class="text-muted">Quintales (50 kg c/u)</small>
+=======
+                        <span class="info-box-icon bg-warning"><i class="fas fa-weight"></i></span>
+                        <div class="info-box-content">
+                            <span class="info-box-text">Planificado</span>
+                            <span class="info-box-number"><?= $orden['cantidad_planificada'] ?> kg</span>
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         </div>
                     </div>
                 </div>
@@ -58,7 +65,10 @@ require_once __DIR__ . '/../layout/header.php';
                         <div class="info-box-content">
                             <span class="info-box-text">Fecha Inicio</span>
                             <span class="info-box-number" style="font-size:1rem;"><?= $orden['fecha_inicio'] ?></span>
+<<<<<<< HEAD
                             <small class="text-muted">Inicio de línea</small>
+=======
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         </div>
                     </div>
                 </div>
@@ -68,6 +78,7 @@ require_once __DIR__ . '/../layout/header.php';
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
+<<<<<<< HEAD
                             <label><i class="fas fa-check mr-1 text-success"></i> Cantidad Producida Obtenida (<?= htmlspecialchars($orden['unidad']) ?>) <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <input type="number" name="cantidad_producida" class="form-control font-weight-bold"
@@ -77,10 +88,18 @@ require_once __DIR__ . '/../layout/header.php';
                                 </div>
                             </div>
                             <small class="form-text text-muted">Bolsas terminadas que ingresan al stock disponible.</small>
+=======
+                            <label><i class="fas fa-check mr-1 text-success"></i> Cantidad Producida (kg) <span class="text-danger">*</span></label>
+                            <input type="number" name="cantidad_producida" class="form-control"
+                                   step="0.01" min="0" max="<?= $orden['cantidad_planificada'] ?>"
+                                   required value="<?= $orden['cantidad_planificada'] ?>">
+                            <small class="form-text text-muted">Máximo: <?= $orden['cantidad_planificada'] ?> kg</small>
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
+<<<<<<< HEAD
                             <label><i class="fas fa-minus-circle mr-1 text-warning"></i> Merma / Pérdida</label>
                             <div class="input-group">
                                 <input type="number" name="merma" class="form-control" step="0.01" min="0" value="0">
@@ -89,6 +108,11 @@ require_once __DIR__ . '/../layout/header.php';
                                 </div>
                             </div>
                             <small class="form-text text-muted">Material que no pasó el control de calidad.</small>
+=======
+                            <label><i class="fas fa-minus-circle mr-1 text-warning"></i> Merma (kg)</label>
+                            <input type="number" name="merma" class="form-control" step="0.01" min="0" value="0">
+                            <small class="form-text text-muted">Cantidad que no pasó control de calidad.</small>
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         </div>
                     </div>
                 </div>

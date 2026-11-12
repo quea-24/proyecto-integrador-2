@@ -43,8 +43,11 @@ $mapa = [
     'materias_primas' => ['class' => 'MateriaPrimaController','file' => 'MateriaPrimaController.php'],
     'productos'       => ['class' => 'ProductoController',    'file' => 'MateriaPrimaController.php'], // ProductoController está definido al final de este archivo
     'produccion'      => ['class' => 'ProduccionController',  'file' => 'ProduccionController.php'],
+<<<<<<< HEAD
     'recetas'         => ['class' => 'RecetaController',      'file' => 'RecetaController.php'],
     'carguio'         => ['class' => 'CarguioController',     'file' => 'CarguioController.php'],
+=======
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
     'inventario'      => ['class' => 'InventarioController',  'file' => 'InventarioController.php'],
     'reportes'        => ['class' => 'ReportesController',    'file' => 'ReportesController.php'],
 ];

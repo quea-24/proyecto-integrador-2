@@ -28,9 +28,12 @@ class Controller {
 
     /** Verifica permiso del usuario para una acción en un módulo */
     protected function hasPermission(string $modulo, string $accion): bool {
+<<<<<<< HEAD
         if (!empty($_SESSION['usuario_rol']) && $_SESSION['usuario_rol'] === 'Administrador') {
             return true;
         }
+=======
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
         if (empty($_SESSION['permisos'])) return false;
         $permisos = json_decode($_SESSION['permisos'], true);
         return isset($permisos[$modulo]) && in_array($accion, $permisos[$modulo]);

@@ -412,6 +412,7 @@ if (!empty($_SESSION['usuario_id'])) {
                     </a>
                 </li>
                 <li class="nav-item">
+<<<<<<< HEAD
                     <a href="index.php?c=recetas&a=index" class="nav-link <?= ($activeMenu==='recetas') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-scroll"></i>
                         <p>Recetas / Fórmulas</p>
@@ -424,6 +425,8 @@ if (!empty($_SESSION['usuario_id'])) {
                     </a>
                 </li>
                 <li class="nav-item">
+=======
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                     <a href="index.php?c=inventario&a=index" class="nav-link <?= ($activeMenu==='inventario') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-clipboard-list"></i>
                         <p>Inventario</p>

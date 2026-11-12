@@ -52,8 +52,13 @@ require_once __DIR__ . '/../layout/header.php';
                         <div class="form-group">
                             <label><i class="fas fa-ruler mr-1 text-muted"></i> Unidad <span class="text-danger">*</span></label>
                             <select name="unidad" class="form-control" required>
+<<<<<<< HEAD
                                 <?php foreach(['bolsa','kg','unidad'] as $u): ?>
                                     <option value="<?= $u ?>" <?= $producto['unidad']===$u?'selected':'' ?>><?= $u === 'bolsa' ? 'Bolsa de Fideo (bolsa)' : $u ?></option>
+=======
+                                <?php foreach(['bolsa','caja','kg','unidad'] as $u): ?>
+                                    <option value="<?= $u ?>" <?= $producto['unidad']===$u?'selected':'' ?>><?= $u ?></option>
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                                 <?php endforeach; ?>
                             </select>
                         </div>

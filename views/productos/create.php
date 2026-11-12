@@ -52,7 +52,12 @@ require_once __DIR__ . '/../layout/header.php';
                         <div class="form-group">
                             <label><i class="fas fa-ruler mr-1 text-muted"></i> Unidad <span class="text-danger">*</span></label>
                             <select name="unidad" class="form-control" required>
+<<<<<<< HEAD
                                 <option value="bolsa">Bolsa de Fideo (bolsa)</option>
+=======
+                                <option value="bolsa">Bolsa</option>
+                                <option value="caja">Caja</option>
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                                 <option value="kg">Kilogramo (kg)</option>
                                 <option value="unidad">Unidad</option>
                             </select>

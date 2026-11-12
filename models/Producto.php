@@ -119,9 +119,13 @@ class OrdenProduccion extends Model {
                 SUM(CASE WHEN estado = 'planificada' THEN 1 ELSE 0 END) AS planificadas,
                 SUM(CASE WHEN estado = 'en_proceso'  THEN 1 ELSE 0 END) AS en_proceso,
                 COALESCE(SUM(cantidad_producida), 0) AS total_producido_kg,
+<<<<<<< HEAD
                 COALESCE(SUM(cantidad_producida), 0) AS total_producido_qq,
                 COALESCE(SUM(merma), 0) AS total_merma_kg,
                 COALESCE(SUM(merma), 0) AS total_merma_qq,
+=======
+                COALESCE(SUM(merma), 0) AS total_merma_kg,
+>>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                 COALESCE(AVG(merma / NULLIF(cantidad_planificada,0)*100), 0) AS pct_merma_prom
              FROM ordenes_produccion
              WHERE MONTH(creado_en) = MONTH(CURDATE()) AND YEAR(creado_en) = YEAR(CURDATE())"
