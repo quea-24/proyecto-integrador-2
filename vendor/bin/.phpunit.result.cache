@@ -1,0 +1,1 @@
+{"version":2,"defects":[],"times":{"UsuarioTest::testHashPassword":0.099,"UsuarioTest::testVerifyPasswordCorrecta":0.092,"UsuarioTest::testVerifyPasswordIncorrecta":0.093}}
