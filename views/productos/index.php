@@ -98,26 +98,17 @@ require_once __DIR__ . '/../layout/header.php';
                             <i class="fas fa-<?= ($estadoLabel === 'OK') ? 'check-circle' : (($estadoLabel === 'AGOTADO') ? 'times-circle' : 'exclamation-circle') ?> mr-1"></i><?= $estadoLabel ?>
                         </span>
                     </td>
-<<<<<<< HEAD
                     <td style="white-space:nowrap;">
                         <a href="index.php?c=recetas&a=edit&producto_id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-warning mr-1" title="Ver / Modificar Receta de este Fideo">
                             <i class="fas fa-scroll mr-1"></i> Receta
                         </a>
                         <a href="index.php?c=productos&a=edit&id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-primary mr-1" title="Editar Producto">
-=======
-                    <td>
-                        <a href="index.php?c=productos&a=edit&id=<?= $p['id'] ?>" class="btn btn-sm btn-outline-primary mr-1">
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                             <i class="fas fa-edit"></i>
                         </a>
                         <button class="btn btn-sm btn-outline-danger"
                             onclick="confirmAction('Esto eliminará el producto «<?= htmlspecialchars(addslashes($p['nombre'])) ?>».',
                             'index.php?c=productos&a=delete&id=<?= $p['id'] ?>',
-<<<<<<< HEAD
                             'Eliminar Producto')" title="Eliminar Producto">
-=======
-                            'Eliminar Producto')">
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                             <i class="fas fa-trash"></i>
                         </button>
                     </td>

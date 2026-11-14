@@ -18,7 +18,6 @@ sistema_qdiaz/
 ├── models/
 │   ├── Model.php             ← Clase base abstracta (CRUD genérico)
 │   ├── Usuario.php           ← Autenticación + hashing bcrypt
-<<<<<<< HEAD
 │   ├── MateriaPrima.php      ← Stock (Harina en quintales qq), alertas, FIFO
 │   ├── Producto.php          ← Producto, OrdenProduccion, MovimientoInventario
 │   ├── Receta.php            ← Modificación de recetas e ingredientes por quintal (BOM)
@@ -40,24 +39,7 @@ sistema_qdiaz/
 │   ├── productos/            ← index, create, edit (acceso a recetas)
 │   ├── produccion/           ← index, create (por quintales), completar
 │   ├── recetas/              ← index, edit (modificar ingredientes por quintal)
-│   ├── carguio/              ← index, create, imprimir (orden oficial imprimible)
-=======
-│   ├── MateriaPrima.php      ← Stock, alertas, FIFO
-│   └── Producto.php          ← Producto, OrdenProduccion, MovimientoInventario
-├── controllers/
-│   ├── Controller.php        ← Base: view(), redirect(), permisos, auditoría
-│   ├── AuthController.php    ← Login / logout
-│   ├── DashboardController.php ← KPIs gerenciales (RF-13)
-│   ├── MateriaPrimaController.php + ProductoController
-│   └── ProduccionController.php  + InventarioController
-├── views/
-│   ├── layout/               ← header.php + footer.php (reutilizados)
-│   ├── auth/login.php
-│   ├── dashboard/index.php   ← Gráficas, KPIs, alertas
-│   ├── materias_primas/      ← index, create, edit
-│   ├── productos/            ← index, create, edit
-│   ├── produccion/           ← index, create, completar
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
+│   └── carguio/              ← index, create, imprimir (orden oficial imprimible)
 │   └── inventario/           ← index, registrar
 ├── public/
 │   ├── css/style.css         ← Sistema de diseño propio

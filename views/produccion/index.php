@@ -26,13 +26,8 @@ require_once __DIR__ . '/../layout/header.php';
         <table class="table table-hover" id="tablaOrdenes">
             <thead>
                 <tr>
-<<<<<<< HEAD
                     <th>N° Orden</th><th>Producto</th><th>Planificado (qq)</th>
                     <th>Producido</th><th>Merma</th>
-=======
-                    <th>N° Orden</th><th>Producto</th><th>Plan. (kg)</th>
-                    <th>Producido (kg)</th><th>Merma</th>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                     <th>Fecha Inicio</th><th>Estado</th><th>Acciones</th>
                 </tr>
             </thead>
@@ -41,7 +36,6 @@ require_once __DIR__ . '/../layout/header.php';
                 <?php $badges = ['planificada'=>'info','en_proceso'=>'warning','completada'=>'success','cancelada'=>'danger']; ?>
                 <tr>
                     <td><strong><?= htmlspecialchars($o['numero_orden']) ?></strong></td>
-<<<<<<< HEAD
                     <td>
                         <?= htmlspecialchars($o['producto']) ?>
                         <small class="text-muted d-block"><?= htmlspecialchars($o['unidad']) ?></small>
@@ -61,15 +55,6 @@ require_once __DIR__ . '/../layout/header.php';
                         <?php if($o['cantidad_producida'] > 0): ?>
                             <?= number_format($o['merma'], 2) ?>
                             <small class="text-muted">(<?= $o['cantidad_planificada']>0 ? number_format($o['merma']/$o['cantidad_planificada']*100, 1) : 0 ?>%)</small>
-=======
-                    <td><?= htmlspecialchars($o['producto']) ?></td>
-                    <td><?= number_format($o['cantidad_planificada'],2) ?></td>
-                    <td><?= number_format($o['cantidad_producida'],2) ?></td>
-                    <td>
-                        <?php if($o['cantidad_producida']>0): ?>
-                            <?= number_format($o['merma'],2) ?> kg
-                            <small class="text-muted">(<?= $o['cantidad_planificada']>0 ? number_format($o['merma']/$o['cantidad_planificada']*100,1) : 0 ?>%)</small>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         <?php else: ?>—<?php endif; ?>
                     </td>
                     <td><?= $o['fecha_inicio'] ?></td>

@@ -35,31 +35,18 @@ require_once __DIR__ . '/../layout/header.php';
         </div>
         <div class="card-body">
             <div class="callout callout-info mb-4">
-<<<<<<< HEAD
                 <h5><i class="fas fa-info-circle mr-2"></i>Producción por Quintales (1 qq = 50 kg de Harina)</h5>
                 Ingrese la cantidad de <strong>quintales de harina (50 kg c/u)</strong> a procesar. El sistema verificará y descontará las materias primas del inventario según la receta configurada.
-=======
-                <h5><i class="fas fa-info-circle mr-2"></i>Verificación automática</h5>
-                El sistema verificará el stock de materias primas antes de crear la orden.
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
             </div>
             <form method="POST">
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-group">
-<<<<<<< HEAD
                             <label><i class="fas fa-box-open mr-1 text-muted"></i> Producto / Variedad de Fideo <span class="text-danger">*</span></label>
                             <select name="producto_id" class="form-control" required>
                                 <option value="">-- Seleccione un producto --</option>
                                 <?php foreach ($productos as $p): ?>
                                     <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['nombre']) ?> (<?= $p['codigo'] ?> - <?= $p['unidad'] ?>)</option>
-=======
-                            <label><i class="fas fa-box-open mr-1 text-muted"></i> Producto a Fabricar <span class="text-danger">*</span></label>
-                            <select name="producto_id" class="form-control" required>
-                                <option value="">-- Seleccione un producto --</option>
-                                <?php foreach ($productos as $p): ?>
-                                    <option value="<?= $p['id'] ?>"><?= htmlspecialchars($p['nombre']) ?> (<?= $p['codigo'] ?>)</option>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -68,7 +55,6 @@ require_once __DIR__ . '/../layout/header.php';
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-<<<<<<< HEAD
                             <label><i class="fas fa-weight-hanging mr-1 text-primary"></i> Cantidad a Ingresar (Quintales - qq) <span class="text-danger">*</span></label>
                             <div class="input-group">
                                 <input type="number" name="cantidad_planificada" class="form-control font-weight-bold" step="0.01" min="0.1" required placeholder="Ej: 2.00 o 5.00">
@@ -77,10 +63,6 @@ require_once __DIR__ . '/../layout/header.php';
                                 </div>
                             </div>
                             <small class="form-text text-muted">Cantidad de quintales de harina a procesar (1 qq = 50 kg).</small>
-=======
-                            <label><i class="fas fa-weight mr-1 text-muted"></i> Cantidad Planificada (kg) <span class="text-danger">*</span></label>
-                            <input type="number" name="cantidad_planificada" class="form-control" step="0.01" min="1" required placeholder="Ej: 100">
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         </div>
                     </div>
                     <div class="col-md-6">

@@ -116,7 +116,6 @@ CREATE TABLE movimientos_inventario (
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
-<<<<<<< HEAD
 -- TABLA: ordenes_carguio (Despacho a camiones de producto terminado)
 -- ------------------------------------------------------------
 CREATE TABLE ordenes_carguio (
@@ -151,8 +150,6 @@ CREATE TABLE ordenes_carguio_detalle (
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
-=======
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
 -- TABLA: log_auditoria  (RF-14)
 -- ------------------------------------------------------------
 CREATE TABLE log_auditoria (
@@ -172,17 +169,10 @@ CREATE TABLE log_auditoria (
 
 -- Roles
 INSERT INTO roles (nombre, permisos) VALUES
-<<<<<<< HEAD
 ('Administrador', '{"usuarios":["ver","crear","editar","eliminar"],"materias_primas":["ver","crear","editar","eliminar"],"productos":["ver","crear","editar","eliminar"],"produccion":["ver","crear","editar","eliminar"],"inventario":["ver","crear","editar","eliminar"],"recetas":["ver","crear","editar","eliminar"],"carguio":["ver","crear","editar","eliminar"],"reportes":["ver"]}'),
 ('Jefe de Produccion', '{"materias_primas":["ver","crear","editar"],"productos":["ver","crear","editar"],"produccion":["ver","crear","editar"],"inventario":["ver","crear"],"recetas":["ver","crear","editar"],"carguio":["ver","crear"],"reportes":["ver"]}'),
 ('Almacenero', '{"materias_primas":["ver","crear"],"productos":["ver","crear"],"inventario":["ver","crear"],"recetas":["ver"],"carguio":["ver","crear","editar"],"reportes":["ver"]}'),
 ('Gerente', '{"materias_primas":["ver"],"productos":["ver"],"produccion":["ver"],"inventario":["ver"],"recetas":["ver"],"carguio":["ver"],"reportes":["ver"]}'),
-=======
-('Administrador', '{"usuarios":["ver","crear","editar","eliminar"],"materias_primas":["ver","crear","editar","eliminar"],"productos":["ver","crear","editar","eliminar"],"produccion":["ver","crear","editar","eliminar"],"inventario":["ver","crear","editar","eliminar"],"reportes":["ver"]}'),
-('Jefe de Produccion', '{"materias_primas":["ver","crear","editar"],"productos":["ver","crear","editar"],"produccion":["ver","crear","editar"],"inventario":["ver","crear"],"reportes":["ver"]}'),
-('Almacenero', '{"materias_primas":["ver","crear"],"productos":["ver","crear"],"inventario":["ver","crear"],"reportes":["ver"]}'),
-('Gerente', '{"materias_primas":["ver"],"productos":["ver"],"produccion":["ver"],"inventario":["ver"],"reportes":["ver"]}'),
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
 ('Operario', '{"produccion":["ver"]}');
 
 -- Usuario admin por defecto (password: password)
@@ -195,7 +185,6 @@ INSERT INTO usuarios (nombre, username, password, rol_id) VALUES
 
 -- Materias primas base de "Q Díaz"
 INSERT INTO materias_primas (nombre, unidad, stock_actual, stock_minimo, precio_unitario) VALUES
-<<<<<<< HEAD
 ('Harina de Trigo',      'quintal',  17.00,   4.00, 175.00),
 ('Harina Semolada',      'quintal',   8.00,   2.00, 210.00),
 ('Huevos',               'unidad', 1200.00, 300.00,   0.80),
@@ -210,22 +199,6 @@ INSERT INTO materias_primas (nombre, unidad, stock_actual, stock_minimo, precio_
 ('Fundas 1kg',           'unidad', 1500.00, 400.00,   0.45),
 ('Bolsas 11.34kg',       'unidad',  200.00,  50.00,   2.50),
 ('Cinta de Embalaje',    'unidad',   30.00,   5.00,  12.00);
-=======
-('Harina de Trigo',      'kg',      850.00, 200.00, 3.50),
-('Harina Semolada',      'kg',      400.00, 100.00, 4.20),
-('Huevos',               'unidad', 1200.00, 300.00, 0.80),
-('Sal',                  'kg',      120.00,  30.00, 1.20),
-('Colorante Natural',    'kg',       15.00,   5.00, 45.00),
-('Vitaminas y Minerales','kg',        5.00,   1.00, 120.00),
-('Aceite Vegetal',       'lt',       50.00,  15.00, 8.50),
-('Agua',                 'lt',      500.00, 100.00, 0.05),
-('Fundas 250g',          'unidad', 3000.00, 500.00, 0.20),
-('Fundas 400g',          'unidad', 2500.00, 500.00, 0.25),
-('Fundas 500g',          'unidad', 2000.00, 500.00, 0.30),
-('Fundas 1kg',           'unidad', 1500.00, 400.00, 0.45),
-('Cajas 11.34kg',        'unidad',  200.00,  50.00, 2.50),
-('Cinta de Embalaje',    'unidad',   30.00,   5.00, 12.00);
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
 
 -- Productos terminados
 INSERT INTO productos (codigo, nombre, descripcion, unidad, precio_venta, stock_actual, stock_minimo) VALUES
@@ -233,18 +206,13 @@ INSERT INTO productos (codigo, nombre, descripcion, unidad, precio_venta, stock_
 ('TAL-1KG', 'Tallarín 1kg',         'Tallarín grueso en bolsa de 1kg', 'bolsa', 8.00, 100.00, 30.00),
 ('MAC-500', 'Macarrón 500g',        'Macarrón en bolsa de 500g',       'bolsa', 4.80, 80.00,  20.00),
 ('FID-SOB', 'Fideo Sopa 500g',      'Fideo para sopa en bolsa 500g',   'bolsa', 4.20, 120.00, 40.00),
-<<<<<<< HEAD
 ('BOL-FID', 'Bolsa Fideo 11.34kg',  'Bolsa mayorista de fideo fino',   'bolsa', 95.00, 30.00,  10.00),
-=======
-('CJA-FID', 'Caja Fideo 11.34kg',  'Caja mayorista de fideo fino',    'caja',  95.00, 30.00,  10.00),
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
 ('COR-400', 'Fideo Corbata 400g',   'Fideo tipo corbata en bolsa 400g','bolsa', 4.50,  60.00, 15.00),
 ('LET-250', 'Fideo Letras 250g',    'Fideo en letras para sopa 250g',  'bolsa', 2.80, 200.00, 50.00),
 ('LAS-500', 'Lasaña 500g',          'Láminas de lasaña 500g',          'bolsa', 9.50,  40.00, 10.00),
 ('NID-400', 'Fideo Nido 400g',      'Fideo nido de sémola 400g',       'bolsa', 5.50,  70.00, 20.00),
 ('CAB-250', 'Cabello de Ángel 250g','Fideo muy fino 250g',             'bolsa', 3.00, 150.00, 40.00);
 
-<<<<<<< HEAD
 -- Fórmulas (BOM): cantidades de MP por quintal (1 qq = 50kg) de producción
 INSERT INTO formulas (producto_id, materia_prima_id, cantidad) VALUES
 -- Fideo Fino 500g (por 1 quintal de 50kg: rinde 100 bolsas de 500g)
@@ -282,33 +250,3 @@ INSERT INTO ordenes_carguio (numero_orden, chofer, placa, fecha_carguio, destino
 INSERT INTO ordenes_carguio_detalle (orden_carguio_id, producto_id, cantidad, precio_unitario, subtotal) VALUES
 (1, 1, 150.00, 4.50, 675.00),
 (2, 2, 80.00, 8.00, 640.00);
-=======
--- Fórmulas (BOM): cantidades de MP por kg de producto terminado
-INSERT INTO formulas (producto_id, materia_prima_id, cantidad) VALUES
--- Fideo Fino (por kg): 0.95kg harina, 0.02kg sal, 0.5lt agua, 0.001kg colorante
-(1, 1, 0.475), (1, 4, 0.010), (1, 8, 0.250), (1, 5, 0.0005),
--- Tallarín (por kg): 0.90kg harina, 2 huevos, 0.02kg sal, 0.5lt agua
-(2, 1, 0.900), (2, 3, 2.000), (2, 4, 0.020), (2, 8, 0.500),
--- Macarrón (por kg): similar a fideo
-(3, 1, 0.480), (3, 4, 0.010), (3, 8, 0.260), (3, 5, 0.0005),
--- Fideo Sopa
-(4, 1, 0.460), (4, 4, 0.010), (4, 8, 0.240), (4, 5, 0.0005),
--- Caja Fideo 11.34kg (por kg): 0.95kg harina, 0.5lt agua
-(5, 1, 0.950), (5, 8, 0.500), (5, 4, 0.020), (5, 13, 0.088),
--- Fideo Corbata 400g
-(6, 1, 0.480), (6, 4, 0.010), (6, 8, 0.260), (6, 5, 0.0005),
--- Fideo Letras 250g
-(7, 1, 0.480), (7, 4, 0.010), (7, 8, 0.260), (7, 3, 0.500),
--- Lasaña (por kg): semolada, huevos, aceite
-(8, 2, 0.850), (8, 3, 3.000), (8, 7, 0.050), (8, 8, 0.200),
--- Fideo Nido (por kg)
-(9, 2, 0.900), (9, 4, 0.015), (9, 8, 0.300), (9, 6, 0.001),
--- Cabello de Ángel 250g
-(10, 2, 0.850), (10, 4, 0.010), (10, 8, 0.300), (10, 3, 1.000);
-
--- Órdenes de producción de ejemplo
-INSERT INTO ordenes_produccion (numero_orden, producto_id, cantidad_planificada, cantidad_producida, merma, estado, fecha_inicio, fecha_fin, usuario_id) VALUES
-('OP-2026-001', 1, 100.00, 97.50, 2.50, 'completada', '2026-04-28', '2026-04-28', 2),
-('OP-2026-002', 2, 80.00,  78.00, 2.00, 'completada', '2026-04-29', '2026-04-29', 2),
-('OP-2026-003', 3, 60.00,  0.00,  0.00, 'planificada', '2026-05-02', NULL,         2);
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8

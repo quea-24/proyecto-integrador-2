@@ -48,12 +48,8 @@ require_once __DIR__ . '/../layout/header.php';
             <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-industry"></i></span>
             <div class="info-box-content">
                 <span class="info-box-text">Producido (mes)</span>
-<<<<<<< HEAD
                 <span class="info-box-number"><?= number_format($kpis['total_producido_kg'] ?? 0, 1) ?> <small>qq</small></span>
                 <small class="text-muted">Quintales procesados</small>
-=======
-                <span class="info-box-number"><?= number_format($kpis['total_producido_kg'] ?? 0, 1) ?> <small>kg</small></span>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
             </div>
         </div>
     </div>
@@ -73,15 +69,9 @@ require_once __DIR__ . '/../layout/header.php';
     </div>
 </div>
 
-<<<<<<< HEAD
 <!-- ── KPI ROW 2: PRODUCCIÓN Y CARGUÍO A CAMIONES ───────────── -->
 <div class="row">
     <div class="col-lg-3 col-6">
-=======
-<!-- ── KPI ROW 2 ──────────────────────────────────────────── -->
-<div class="row">
-    <div class="col-lg-4 col-6">
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
         <div class="info-box">
             <span class="info-box-icon bg-info elevation-1"><i class="fas fa-check-circle"></i></span>
             <div class="info-box-content">
@@ -90,11 +80,7 @@ require_once __DIR__ . '/../layout/header.php';
             </div>
         </div>
     </div>
-<<<<<<< HEAD
     <div class="col-lg-3 col-6">
-=======
-    <div class="col-lg-4 col-6">
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
         <div class="info-box">
             <span class="info-box-icon elevation-1" style="background:#6f42c1"><i class="fas fa-spinner"></i></span>
             <div class="info-box-content">
@@ -103,11 +89,7 @@ require_once __DIR__ . '/../layout/header.php';
             </div>
         </div>
     </div>
-<<<<<<< HEAD
     <div class="col-lg-3 col-6">
-=======
-    <div class="col-lg-4 col-6">
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
         <div class="info-box">
             <span class="info-box-icon bg-secondary elevation-1"><i class="fas fa-chart-line"></i></span>
             <div class="info-box-content">
@@ -116,7 +98,6 @@ require_once __DIR__ . '/../layout/header.php';
             </div>
         </div>
     </div>
-<<<<<<< HEAD
     <div class="col-lg-3 col-6">
         <div class="info-box" style="border-left:3px solid #1cc88a;">
             <span class="info-box-icon bg-success elevation-1"><i class="fas fa-truck-loading"></i></span>
@@ -125,14 +106,12 @@ require_once __DIR__ . '/../layout/header.php';
                 <span class="info-box-number"><?= (int)($kpisCarguio['total_carguios'] ?? 0) ?></span>
                 <small class="text-success font-weight-bold">
                     <a href="index.php?c=carguio&a=index" class="text-success">
-                        <?= number_format($kpisCarguio['total_bultos_despachados'] ?? 0, 0) ?> bultos cargados <i class="fas fa-arrow-right ml-1"></i>
+                        <?= number_format($kpisCarguio['total_bultos_despachados'] ?? 0, 0) ?> bolsas cargadas <i class="fas fa-arrow-right ml-1"></i>
                     </a>
                 </small>
             </div>
         </div>
     </div>
-=======
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
 </div>
 
 <!-- ══ ALERTA BANNER SUPERIOR (si hay alertas críticas) ══ -->

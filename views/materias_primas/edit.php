@@ -36,13 +36,8 @@ require_once __DIR__ . '/../layout/header.php';
                         <div class="form-group">
                             <label>Unidad de Medida <span class="text-danger">*</span></label>
                             <select name="unidad" class="form-control">
-<<<<<<< HEAD
                                 <?php foreach(['quintal','kg','lt','unidad','g'] as $u): ?>
                                     <option value="<?= $u ?>" <?= $mp['unidad']===$u?'selected':'' ?>><?= $u === 'quintal' ? 'quintal (50 kg)' : $u ?></option>
-=======
-                                <?php foreach(['kg','lt','unidad','g'] as $u): ?>
-                                    <option value="<?= $u ?>" <?= $mp['unidad']===$u?'selected':'' ?>><?= $u ?></option>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                                 <?php endforeach; ?>
                             </select>
                         </div>

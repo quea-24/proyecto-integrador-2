@@ -74,16 +74,12 @@ require_once __DIR__ . '/../layout/header.php';
                 <tr style="<?= ($mp['stock_actual'] == 0) ? 'background:rgba(231,74,59,.04);' : '' ?>">
                     <td><?= $mp['id'] ?></td>
                     <td><strong><?= htmlspecialchars($mp['nombre']) ?></strong></td>
-<<<<<<< HEAD
                     <td>
                         <span class="badge badge-secondary"><?= $mp['unidad'] ?></span>
                         <?php if ($mp['unidad'] === 'quintal'): ?>
                             <small class="d-block text-primary font-weight-bold">1 qq = 50 kg</small>
                         <?php endif; ?>
                     </td>
-=======
-                    <td><span class="badge badge-secondary"><?= $mp['unidad'] ?></span></td>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                     <td>
                         <span class="font-weight-bold <?= $esAlerta ? 'text-danger' : 'text-success' ?>">
                             <?= number_format($mp['stock_actual'], 2) ?>

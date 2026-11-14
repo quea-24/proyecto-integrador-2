@@ -50,22 +50,14 @@ require_once __DIR__ . '/../layout/header.php';
                                 <optgroup label="Materias Primas" id="grupoMP">
                                     <?php foreach ($mps as $m): ?>
                                         <option value="<?= $m['id'] ?>" data-tipo="materia_prima">
-<<<<<<< HEAD
                                             <?= htmlspecialchars($m['nombre']) ?> (Stock: <?= $m['stock_actual'] ?> <?= $m['unidad'] === 'quintal' ? 'qq (50kg)' : $m['unidad'] ?>)
-=======
-                                            <?= htmlspecialchars($m['nombre']) ?> (Stock: <?= $m['stock_actual'] ?> <?= $m['unidad'] ?>)
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                                         </option>
                                     <?php endforeach; ?>
                                 </optgroup>
                                 <optgroup label="Productos Terminados" id="grupoProd" style="display:none">
                                     <?php foreach ($productos as $p): ?>
                                         <option value="<?= $p['id'] ?>" data-tipo="producto">
-<<<<<<< HEAD
                                             <?= htmlspecialchars($p['nombre']) ?> (Stock: <?= $p['stock_actual'] ?> bolsas)
-=======
-                                            <?= htmlspecialchars($p['nombre']) ?> (Stock: <?= $p['stock_actual'] ?>)
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                                         </option>
                                     <?php endforeach; ?>
                                 </optgroup>

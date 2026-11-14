@@ -41,7 +41,6 @@ require_once __DIR__ . '/../layout/header.php';
             
             <div class="row mb-4">
                 <div class="col-sm-4">
-<<<<<<< HEAD
                     <strong>Total Harina Procesada:</strong> <?= number_format($resumen['total_planificado'], 2) ?> qq
                 </div>
                 <div class="col-sm-4">
@@ -49,15 +48,6 @@ require_once __DIR__ . '/../layout/header.php';
                 </div>
                 <div class="col-sm-4">
                     <strong>Total Merma:</strong> <?= number_format($resumen['total_merma'], 2) ?> qq
-=======
-                    <strong>Total Planificado:</strong> <?= number_format($resumen['total_planificado'], 2) ?> kg
-                </div>
-                <div class="col-sm-4">
-                    <strong>Total Producido:</strong> <?= number_format($resumen['total_producido'], 2) ?> kg
-                </div>
-                <div class="col-sm-4">
-                    <strong>Total Merma:</strong> <?= number_format($resumen['total_merma'], 2) ?> kg
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                 </div>
             </div>
 
@@ -67,15 +57,9 @@ require_once __DIR__ . '/../layout/header.php';
                         <th>N° Orden</th>
                         <th>Producto</th>
                         <th>Estado</th>
-<<<<<<< HEAD
                         <th>Plan. (qq)</th>
                         <th>Prod. (qq)</th>
                         <th>Merma (qq)</th>
-=======
-                        <th>Plan. (kg)</th>
-                        <th>Prod. (kg)</th>
-                        <th>Merma (kg)</th>
->>>>>>> aa10a348737745bb85240164df4dee06ca9809d8
                         <th>Fecha Inicio</th>
                     </tr>
                 </thead>
