@@ -7,7 +7,7 @@
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -18,121 +18,246 @@
     <!-- DataTables -->
     <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap4.min.css">
 
-    <!-- Custom overrides -->
+    <!-- Custom UI System Q Díaz v2 -->
     <style>
         :root {
-            --primary: #4e73df;
-            --success: #1cc88a;
-            --warning: #f6c23e;
-            --danger:  #e74a3b;
-            --info:    #36b9cc;
-            --dark:    #1a1a2e;
-            --sidebar-bg: #1a1a2e;
-            --sidebar-hover: rgba(255,255,255,.08);
+            --primary: #4f46e5;
+            --primary-soft: rgba(79, 70, 229, .12);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger:  #ef4444;
+            --info:    #06b6d4;
+            --accent-gold: #fbbf24;
+            --dark:    #0f172a;
+            --sidebar-bg: linear-gradient(180deg, #0f172a 0%, #1e1b4b 100%);
+            --sidebar-hover: rgba(255,255,255,.07);
+            --surface-bg: #f4f6fb;
+            --card-border: rgba(15, 23, 42, .06);
         }
 
-        body { font-family: 'Inter', sans-serif !important; background: #f0f2f5 !important; }
+        body {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+            background: var(--surface-bg) !important;
+            color: #1e293b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(100,116,139,.35); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,.55); }
+
+        /* Page Entrance Animation */
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(6px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .content-wrapper > .content { animation: fadeInPage .35s ease-out; }
 
         /* Sidebar */
-        .main-sidebar { background: var(--sidebar-bg) !important; box-shadow: 4px 0 20px rgba(0,0,0,.3); }
-        .brand-link { background: rgba(78,115,223,.2) !important; border-bottom: 1px solid rgba(255,255,255,.08) !important; padding: 14px 16px !important; }
-        .brand-text { font-weight: 700 !important; font-size: 1.1rem; letter-spacing: .3px; color: #fff !important; }
-        .brand-text small { color: rgba(255,255,255,.5) !important; font-size: .7rem; display: block; font-weight: 400; }
-        .nav-sidebar .nav-link { color: rgba(255,255,255,.7) !important; border-radius: 8px !important; margin: 2px 8px !important; transition: all .2s !important; }
-        .nav-sidebar .nav-link:hover, .nav-sidebar .nav-link.active { color: #fff !important; background: var(--sidebar-hover) !important; }
-        .nav-sidebar .nav-link.active { background: rgba(78,115,223,.3) !important; border-left: 3px solid var(--primary) !important; }
-        .nav-sidebar .nav-link p { font-size: .875rem !important; font-weight: 500 !important; }
-        .nav-sidebar .nav-link .nav-icon { color: rgba(255,255,255,.5) !important; }
-        .nav-sidebar .nav-link.active .nav-icon, .nav-sidebar .nav-link:hover .nav-icon { color: var(--primary) !important; }
-        .nav-header { color: rgba(255,255,255,.35) !important; font-size: .68rem !important; font-weight: 700 !important; letter-spacing: 1.5px !important; padding: 12px 16px 4px !important; }
-        .user-panel { background: rgba(255,255,255,.05) !important; border-bottom: 1px solid rgba(255,255,255,.08) !important; padding: 12px 16px !important; }
-        .user-panel .info a { color: #fff !important; font-weight: 600 !important; font-size: .9rem !important; }
-        .user-panel .info span { color: rgba(255,255,255,.5) !important; font-size: .75rem !important; }
-        .user-panel img { border: 2px solid rgba(78,115,223,.6) !important; }
+        .main-sidebar {
+            background: var(--sidebar-bg) !important;
+            box-shadow: 6px 0 28px rgba(15, 23, 42, .22) !important;
+            border-right: 1px solid rgba(255,255,255,.05);
+        }
+        .brand-link {
+            background: linear-gradient(90deg, rgba(79,70,229,.22) 0%, rgba(245,158,11,.10) 100%) !important;
+            border-bottom: 1px solid rgba(255,255,255,.08) !important;
+            padding: 15px 16px !important;
+        }
+        .brand-text { font-weight: 800 !important; font-size: 1.12rem; letter-spacing: .2px; color: #fff !important; }
+        .brand-text small { color: #cbd5e1 !important; font-size: .7rem; display: block; font-weight: 500; opacity: .75; }
+        .nav-sidebar .nav-link {
+            color: rgba(226,232,240,.76) !important;
+            border-radius: 10px !important;
+            margin: 3px 10px !important;
+            padding: 9px 13px !important;
+            transition: all .22s ease !important;
+        }
+        .nav-sidebar .nav-link:hover {
+            color: #fff !important;
+            background: var(--sidebar-hover) !important;
+            transform: translateX(3px);
+        }
+        .nav-sidebar .nav-link.active {
+            color: #fff !important;
+            background: linear-gradient(90deg, rgba(79,70,229,.45) 0%, rgba(99,102,241,.18) 100%) !important;
+            border-left: 3px solid #818cf8 !important;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, .22);
+        }
+        .nav-sidebar .nav-link p { font-size: .855rem !important; font-weight: 600 !important; }
+        .nav-sidebar .nav-link .nav-icon { color: rgba(148,163,184,.78) !important; font-size: .95rem !important; transition: color .2s; }
+        .nav-sidebar .nav-link.active .nav-icon,
+        .nav-sidebar .nav-link:hover .nav-icon { color: #fbbf24 !important; }
+        .nav-header {
+            color: rgba(148,163,184,.55) !important;
+            font-size: .66rem !important;
+            font-weight: 800 !important;
+            letter-spacing: 1.4px !important;
+            padding: 14px 18px 5px !important;
+            text-transform: uppercase;
+        }
+        .user-panel {
+            background: rgba(255,255,255,.04) !important;
+            border-bottom: 1px solid rgba(255,255,255,.08) !important;
+            padding: 13px 16px !important;
+        }
+        .user-panel .info a { color: #fff !important; font-weight: 700 !important; font-size: .88rem !important; }
+        .user-panel .info span { color: #94a3b8 !important; font-size: .74rem !important; }
 
-        /* Topbar */
-        .main-header.navbar { background: #fff !important; box-shadow: 0 2px 12px rgba(0,0,0,.06) !important; border-bottom: 1px solid #e8ecf0 !important; }
-        .navbar-nav .nav-link { color: #5a6475 !important; }
-        .breadcrumb-item a, .breadcrumb-item.active { font-size: .82rem; }
+        /* Glassmorphic Topbar */
+        .main-header.navbar {
+            background: rgba(255, 255, 255, .90) !important;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 2px 16px rgba(15, 23, 42, .05) !important;
+            border-bottom: 1px solid var(--card-border) !important;
+        }
+        .navbar-nav .nav-link { color: #475569 !important; font-weight: 500; }
+        .navbar-pill-link {
+            border-radius: 50px !important;
+            padding: 5px 12px !important;
+            margin: 4px 3px;
+            font-size: .78rem !important;
+            font-weight: 600 !important;
+            background: #f1f5f9;
+            color: #334155 !important;
+            transition: all .2s;
+        }
+        .navbar-pill-link:hover { background: #e2e8f0; color: var(--primary) !important; }
 
-        /* Content */
-        .content-wrapper { background: #f0f2f5 !important; }
-        .content-header h1 { font-size: 1.4rem !important; font-weight: 700 !important; color: #1a1a2e !important; }
+        /* Content Header */
+        .content-wrapper { background: var(--surface-bg) !important; }
+        .content-header { padding: 18px 14px 10px !important; }
+        .content-header h1 { font-size: 1.45rem !important; font-weight: 800 !important; color: #0f172a !important; letter-spacing: -.3px; }
         .content-header .breadcrumb { background: none; font-size: .8rem; }
 
-        /* Cards */
-        .card { border: none !important; border-radius: 12px !important; box-shadow: 0 2px 12px rgba(0,0,0,.06) !important; }
-        .card-header { border-radius: 12px 12px 0 0 !important; background: #fff !important; border-bottom: 1px solid #f0f2f5 !important; padding: 16px 20px !important; }
-        .card-header .card-title { font-size: 1rem !important; font-weight: 600 !important; color: #1a1a2e !important; margin: 0 !important; }
+        /* Modern Cards */
+        .card {
+            border: 1px solid var(--card-border) !important;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, .04) !important;
+            transition: box-shadow .25s ease, transform .25s ease !important;
+        }
+        .card:hover { box-shadow: 0 10px 28px rgba(15, 23, 42, .07) !important; }
+        .card-header {
+            border-radius: 16px 16px 0 0 !important;
+            background: #fff !important;
+            border-bottom: 1px solid #f1f5f9 !important;
+            padding: 15px 20px !important;
+        }
+        .card-header .card-title { font-size: .98rem !important; font-weight: 700 !important; color: #0f172a !important; margin: 0 !important; }
         .card-body { padding: 20px !important; }
 
-        /* Info boxes (KPI) */
-        .info-box { border-radius: 12px !important; box-shadow: 0 2px 12px rgba(0,0,0,.06) !important; border: none !important; min-height: 90px !important; }
-        .info-box-icon { border-radius: 12px 0 0 12px !important; font-size: 1.6rem !important; width: 80px !important; }
-        .info-box-number { font-size: 1.6rem !important; font-weight: 700 !important; }
-        .info-box-text { font-size: .8rem !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .5px; }
+        /* Elevated KPI Stat Boxes */
+        .info-box {
+            border-radius: 16px !important;
+            border: 1px solid var(--card-border) !important;
+            box-shadow: 0 4px 18px rgba(15, 23, 42, .04) !important;
+            min-height: 94px !important;
+            background: #fff;
+            transition: transform .22s ease, box-shadow .22s ease !important;
+        }
+        .info-box:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15, 23, 42, .09) !important; }
+        .info-box-icon {
+            border-radius: 14px !important;
+            font-size: 1.45rem !important;
+            width: 64px !important;
+            height: 64px !important;
+            margin: 14px 4px 14px 14px !important;
+            box-shadow: 0 6px 14px rgba(15, 23, 42, .12) !important;
+        }
+        .info-box-content { padding: 12px 14px !important; }
+        .info-box-number { font-size: 1.55rem !important; font-weight: 800 !important; color: #0f172a; line-height: 1.2; }
+        .info-box-text { font-size: .74rem !important; font-weight: 700 !important; color: #64748b; text-transform: uppercase; letter-spacing: .6px; }
 
         /* Buttons */
-        .btn { border-radius: 8px !important; font-weight: 500 !important; font-size: .85rem !important; padding: 8px 16px !important; transition: all .2s !important; }
-        .btn-primary { background: var(--primary) !important; border-color: var(--primary) !important; }
-        .btn-sm { padding: 5px 12px !important; font-size: .8rem !important; }
+        .btn {
+            border-radius: 10px !important;
+            font-weight: 600 !important;
+            font-size: .84rem !important;
+            padding: 8px 16px !important;
+            transition: all .2s ease !important;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15,23,42,.12); }
+        .btn-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+            border-color: #4338ca !important;
+        }
+        .btn-success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            border-color: #059669 !important;
+        }
+        .btn-sm, .btn-xs { padding: 5px 11px !important; font-size: .78rem !important; border-radius: 8px !important; }
 
         /* Tables */
-        .table thead th { background: #f8f9fc; color: #6c757d; font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; border-bottom: 2px solid #e8ecf0 !important; border-top: none !important; padding: 12px 16px !important; }
-        .table td { padding: 12px 16px !important; vertical-align: middle !important; font-size: .88rem !important; border-color: #f0f2f5 !important; }
-        .table tbody tr:hover { background: #f8f9fc; }
+        .table thead th {
+            background: #f8fafc;
+            color: #475569;
+            font-size: .73rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .6px;
+            border-bottom: 2px solid #e2e8f0 !important;
+            border-top: none !important;
+            padding: 12px 15px !important;
+        }
+        .table td { padding: 12px 15px !important; vertical-align: middle !important; font-size: .87rem !important; border-color: #f1f5f9 !important; }
+        .table-hover tbody tr { transition: background-color .18s ease; }
+        .table-hover tbody tr:hover { background-color: rgba(79, 70, 229, .04) !important; }
 
         /* Badges */
-        .badge { border-radius: 6px !important; font-weight: 600 !important; font-size: .75rem !important; padding: 4px 10px !important; }
+        .badge { border-radius: 8px !important; font-weight: 700 !important; font-size: .73rem !important; padding: 5px 10px !important; letter-spacing: .2px; }
 
         /* Forms */
-        .form-control { border-radius: 8px !important; border: 1.5px solid #e0e4ec !important; font-size: .875rem !important; padding: 9px 14px !important; transition: border-color .2s !important; }
-        .form-control:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(78,115,223,.12) !important; }
-        label { font-weight: 500 !important; font-size: .85rem !important; color: #495057 !important; }
+        .form-control {
+            border-radius: 10px !important;
+            border: 1.5px solid #e2e8f0 !important;
+            font-size: .875rem !important;
+            padding: 9px 14px !important;
+            transition: border-color .2s, box-shadow .2s !important;
+        }
+        .form-control:focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(79,70,229,.14) !important; }
+        label { font-weight: 600 !important; font-size: .83rem !important; color: #334155 !important; }
 
         /* Sidebar logout */
-        .nav-link-danger { color: rgba(231,74,59,.8) !important; }
-        .nav-link-danger:hover { color: #e74a3b !important; background: rgba(231,74,59,.1) !important; }
+        .nav-link-danger { color: rgba(248,113,113,.85) !important; }
+        .nav-link-danger:hover { color: #f87171 !important; background: rgba(239,68,68,.12) !important; }
 
         /* Footer */
-        .main-footer { background: #fff !important; border-top: 1px solid #e8ecf0 !important; font-size: .8rem !important; color: #9aa0aa !important; padding: 14px 20px !important; }
+        .main-footer { background: #fff !important; border-top: 1px solid #e2e8f0 !important; font-size: .8rem !important; color: #64748b !important; padding: 14px 20px !important; }
 
-        /* Alert custom */
-        .alert { border-radius: 10px !important; border: none !important; font-size: .875rem !important; }
-        .alert-warning { background: #fff8e6; color: #856404; }
-        .alert-danger  { background: #fdf0ef; color: #842029; }
-        .alert-success { background: #edf7f1; color: #155724; }
+        /* Alerts & Callouts */
+        .alert { border-radius: 12px !important; border: none !important; font-size: .875rem !important; }
+        .alert-warning { background: #fffbeb; color: #92400e; }
+        .alert-danger  { background: #fef2f2; color: #991b1b; }
+        .alert-success { background: #ecfdf5; color: #065f46; }
+        .callout { border-radius: 12px !important; box-shadow: 0 2px 10px rgba(15,23,42,.04) !important; }
 
         /* DataTables */
-        .dataTables_wrapper .dataTables_filter input { border-radius: 8px !important; border: 1.5px solid #e0e4ec !important; padding: 6px 12px !important; font-size: .85rem !important; }
-        .dataTables_wrapper .dataTables_length select { border-radius: 8px !important; border: 1.5px solid #e0e4ec !important; padding: 4px 8px !important; }
-        .page-link { border-radius: 6px !important; color: var(--primary) !important; }
+        .dataTables_wrapper .dataTables_filter input { border-radius: 10px !important; border: 1.5px solid #e2e8f0 !important; padding: 6px 12px !important; font-size: .85rem !important; }
+        .dataTables_wrapper .dataTables_length select { border-radius: 10px !important; border: 1.5px solid #e2e8f0 !important; padding: 4px 8px !important; }
+        .page-link { border-radius: 8px !important; color: var(--primary) !important; margin: 0 2px; }
+        .page-item.active .page-link { background: var(--primary) !important; border-color: var(--primary) !important; color: #fff !important; }
 
-        /* Animations & Hover Effects */
-        .info-box, .card, .btn { transition: all 0.3s ease-in-out !important; }
-        .info-box:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important; }
-        .card:hover { box-shadow: 0 8px 15px rgba(0,0,0,0.05) !important; }
-        .btn:hover { filter: brightness(1.1); transform: scale(1.02); }
-        .table-hover tbody tr { transition: background-color 0.2s ease; }
-        .table-hover tbody tr:hover { transform: scale(1.002); background-color: rgba(78, 115, 223, 0.05) !important; }
-        .nav-sidebar .nav-link { transition: all 0.3s ease !important; }
-        .nav-sidebar .nav-link:hover { padding-left: 20px !important; }
-        
-        /* Dark Mode Overrides */
-        body.dark-mode { background: #343a40 !important; color: #fff; }
-        body.dark-mode .main-header.navbar { background: #343a40 !important; border-bottom: 1px solid #4b545c !important; }
-        body.dark-mode .content-wrapper { background: #454d55 !important; }
-        body.dark-mode .card, body.dark-mode .info-box { background: #343a40 !important; color: #fff !important; }
-        body.dark-mode .card-header { background: #343a40 !important; border-bottom: 1px solid #4b545c !important; }
-        body.dark-mode .card-header .card-title, body.dark-mode .content-header h1 { color: #fff !important; }
-        body.dark-mode .table thead th { background: #4b545c; color: #fff; border-bottom: 2px solid #343a40 !important; }
-        body.dark-mode .table td { border-color: #4b545c !important; color: #fff !important; }
-        body.dark-mode .table tbody tr:hover { background: #4b545c; color: #fff; }
-        body.dark-mode .navbar-nav .nav-link { color: #c2c7d0 !important; }
-        body.dark-mode .main-footer { background: #343a40 !important; border-top: 1px solid #4b545c !important; }
-        body.dark-mode .form-control { background: #454d55 !important; color: #fff !important; border-color: #6c757d !important; }
-        body.dark-mode label { color: #c2c7d0 !important; }
-        body.dark-mode .dataTables_wrapper .dataTables_filter input, body.dark-mode .dataTables_wrapper .dataTables_length select { background: #454d55 !important; color: #fff !important; border-color: #6c757d !important; }
+        /* Deep Slate Dark Mode */
+        body.dark-mode { background: #0b1120 !important; color: #e2e8f0 !important; }
+        body.dark-mode .main-header.navbar { background: rgba(15, 23, 42, .92) !important; border-bottom: 1px solid #1e293b !important; }
+        body.dark-mode .navbar-pill-link { background: #1e293b !important; color: #cbd5e1 !important; }
+        body.dark-mode .content-wrapper { background: #0b1120 !important; }
+        body.dark-mode .card, body.dark-mode .info-box { background: #111827 !important; color: #e2e8f0 !important; border-color: #1e293b !important; }
+        body.dark-mode .card-header { background: #111827 !important; border-bottom: 1px solid #1e293b !important; }
+        body.dark-mode .card-header .card-title, body.dark-mode .content-header h1, body.dark-mode .info-box-number { color: #f8fafc !important; }
+        body.dark-mode .table thead th { background: #1e293b !important; color: #cbd5e1 !important; border-bottom: 2px solid #334155 !important; }
+        body.dark-mode .table td { border-color: #1e293b !important; color: #e2e8f0 !important; }
+        body.dark-mode .table-hover tbody tr:hover { background: rgba(99, 102, 241, .12) !important; }
+        body.dark-mode .navbar-nav .nav-link { color: #cbd5e1 !important; }
+        body.dark-mode .main-footer { background: #111827 !important; border-top: 1px solid #1e293b !important; color: #94a3b8 !important; }
+        body.dark-mode .form-control { background: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+        body.dark-mode label { color: #cbd5e1 !important; }
+        body.dark-mode .bg-light { background: #1e293b !important; color: #e2e8f0 !important; }
+        body.dark-mode .dataTables_wrapper .dataTables_filter input, body.dark-mode .dataTables_wrapper .dataTables_length select { background: #1e293b !important; color: #fff !important; border-color: #334155 !important; }
 
         /* ══ Notification Bell Animations ══ */
         @keyframes pulse-badge {
@@ -148,17 +273,17 @@
             50% { transform: rotate(0deg); }
         }
         .fa-shake { animation: bell-shake 2s ease-in-out infinite; }
-        #navAlertDropdown .dropdown-item:hover { background: rgba(78,115,223,.04) !important; }
+        #navAlertDropdown .dropdown-item:hover { background: rgba(79,70,229,.05) !important; }
         #alertDropdownMenu::-webkit-scrollbar { width: 5px; }
-        #alertDropdownMenu::-webkit-scrollbar-thumb { background: #ccc; border-radius: 4px; }
+        #alertDropdownMenu::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         #alertDropdownMenu .progress { transition: width .5s ease; }
 
         /* Dark mode for alert dropdown */
-        body.dark-mode #alertDropdownMenu { background: #343a40 !important; }
-        body.dark-mode #alertDropdownMenu .dropdown-item { color: #fff !important; border-color: #4b545c !important; }
-        body.dark-mode #alertDropdownMenu .dropdown-item:hover { background: rgba(255,255,255,.08) !important; }
-        body.dark-mode #alertDropdownMenu .progress { background: #4b545c !important; }
-        body.dark-mode #alertDropdownMenu div[style*="background:#fafbfc"] { background: #2d3238 !important; }
+        body.dark-mode #alertDropdownMenu { background: #111827 !important; border: 1px solid #1e293b !important; }
+        body.dark-mode #alertDropdownMenu .dropdown-item { color: #e2e8f0 !important; border-color: #1e293b !important; }
+        body.dark-mode #alertDropdownMenu .dropdown-item:hover { background: rgba(255,255,255,.06) !important; }
+        body.dark-mode #alertDropdownMenu .progress { background: #1e293b !important; }
+        body.dark-mode #alertDropdownMenu div[style*="background:#fafbfc"] { background: #0f172a !important; }
     </style>
 </head>
 <body class="hold-transition sidebar-mini layout-fixed">
@@ -170,13 +295,17 @@
 if (!empty($_SESSION['usuario_id'])) {
     require_once __DIR__ . '/../../models/MateriaPrima.php';
     require_once __DIR__ . '/../../models/Producto.php';
-    $__mpModel   = new MateriaPrima();
-    $__prodModel = new Producto();
+    require_once __DIR__ . '/../../models/Secado.php';
+    $__mpModel     = new MateriaPrima();
+    $__prodModel   = new Producto();
+    $__secadoModel = new Secado();
     $__alertasMp   = $__mpModel->getAlertas();
     $__alertasProd = $__prodModel->getAlertasProductos();
-    $__totalAlertasGlobal = count($__alertasMp) + count($__alertasProd);
-    // Contar críticos (agotado + critico)
-    $__criticosCount = 0;
+    $__secadosActivosGlobal = $__secadoModel->getActivos();
+    $__secadosListosGlobal  = $__secadoModel->getListosParaTerminado();
+    $__totalAlertasGlobal = count($__alertasMp) + count($__alertasProd) + count($__secadosListosGlobal);
+    // Contar críticos (agotado + critico + secados listos)
+    $__criticosCount = count($__secadosListosGlobal);
     foreach ($__alertasMp as $__a) { if (in_array($__a['nivel'], ['agotado','critico'])) $__criticosCount++; }
     foreach ($__alertasProd as $__a) { if (in_array($__a['nivel'], ['agotado','critico'])) $__criticosCount++; }
 }
@@ -189,8 +318,23 @@ if (!empty($_SESSION['usuario_id'])) {
             </a>
         </li>
         <li class="nav-item d-none d-sm-inline-block">
-            <a href="index.php?c=dashboard&a=index" class="nav-link text-muted" style="font-size:.85rem;">
-                <i class="fas fa-home me-1"></i> Inicio
+            <a href="index.php?c=dashboard&a=index" class="nav-link navbar-pill-link">
+                <i class="fas fa-home mr-1 text-primary"></i> Inicio
+            </a>
+        </li>
+        <li class="nav-item d-none d-md-inline-block">
+            <a href="index.php?c=secado&a=index" class="nav-link navbar-pill-link">
+                <i class="fas fa-temperature-high mr-1 text-warning"></i> Secado
+            </a>
+        </li>
+        <li class="nav-item d-none d-md-inline-block">
+            <a href="index.php?c=compras&a=create" class="nav-link navbar-pill-link">
+                <i class="fas fa-cart-plus mr-1 text-success"></i> Compra Rápida
+            </a>
+        </li>
+        <li class="nav-item d-none d-lg-inline-block">
+            <a href="index.php?c=asistente&a=index" class="nav-link navbar-pill-link">
+                <i class="fas fa-robot mr-1" style="color:#6f42c1;"></i> Q Díaz IA
             </a>
         </li>
     </ul>
@@ -232,6 +376,25 @@ if (!empty($_SESSION['usuario_id'])) {
                         <p class="text-muted mb-0" style="font-size:.85rem;">Todo el stock está en nivel óptimo</p>
                     </div>
                 <?php else: ?>
+
+                    <!-- Fideos secos listos para pasar a Producto Terminado -->
+                    <?php if (!empty($__secadosListosGlobal)): ?>
+                    <div style="padding:8px 14px 4px;background:rgba(28,200,138,.08);"><span class="text-success" style="font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;">
+                        <i class="fas fa-temperature-high mr-1"></i>Fideos Secos — Listos (<?= count($__secadosListosGlobal) ?>)
+                    </span></div>
+                    <?php foreach ($__secadosListosGlobal as $__sec): ?>
+                        <a href="index.php?c=produccion&a=completar&id=<?= (int)$__sec['orden_produccion_id'] ?>" class="dropdown-item border-bottom" style="white-space:normal;padding:10px 14px;background:rgba(28,200,138,.04);">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <strong style="font-size:.83rem;"><?= htmlspecialchars($__sec['numero_orden']) ?> · <?= htmlspecialchars($__sec['producto_nombre']) ?></strong>
+                                <span class="badge badge-success" style="font-size:.65rem;">¡SECO! LISTO</span>
+                            </div>
+                            <div class="d-flex justify-content-between" style="font-size:.75rem;color:#155724;">
+                                <span>Planta <?= htmlspecialchars($__sec['planta']) ?> · Casilla <?= htmlspecialchars($__sec['casilla_codigo']) ?></span>
+                                <span class="font-weight-bold">Pasar a Prod. Terminado <i class="fas fa-arrow-right ml-1"></i></span>
+                            </div>
+                        </a>
+                    <?php endforeach; ?>
+                    <?php endif; ?>
 
                     <!-- Materias Primas con alerta -->
                     <?php if (!empty($__alertasMp)): ?>
@@ -385,7 +548,7 @@ if (!empty($_SESSION['usuario_id'])) {
 
         <nav class="mt-2">
             <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu">
-                <li class="nav-header">MENÚ PRINCIPAL</li>
+                <li class="nav-header">GENERAL</li>
 
                 <li class="nav-item">
                     <a href="index.php?c=dashboard&a=index" class="nav-link <?= ($activeMenu==='dashboard') ? 'active' : '' ?>">
@@ -393,6 +556,8 @@ if (!empty($_SESSION['usuario_id'])) {
                         <p>Dashboard</p>
                     </a>
                 </li>
+
+                <li class="nav-header">ABASTECIMIENTO</li>
                 <li class="nav-item">
                     <a href="index.php?c=materias_primas&a=index" class="nav-link <?= ($activeMenu==='materias_primas') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-seedling"></i>
@@ -400,15 +565,23 @@ if (!empty($_SESSION['usuario_id'])) {
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="index.php?c=productos&a=index" class="nav-link <?= ($activeMenu==='productos') ? 'active' : '' ?>">
-                        <i class="nav-icon fas fa-box-open"></i>
-                        <p>Productos</p>
+                    <a href="index.php?c=proveedores&a=index" class="nav-link <?= ($activeMenu==='proveedores') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-truck"></i>
+                        <p>Proveedores</p>
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a href="index.php?c=produccion&a=index" class="nav-link <?= ($activeMenu==='produccion') ? 'active' : '' ?>">
-                        <i class="nav-icon fas fa-industry"></i>
-                        <p>Producción</p>
+                    <a href="index.php?c=compras&a=index" class="nav-link <?= ($activeMenu==='compras') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-shopping-cart"></i>
+                        <p>Compras de MP</p>
+                    </a>
+                </li>
+
+                <li class="nav-header">PLANTA &amp; PRODUCCIÓN</li>
+                <li class="nav-item">
+                    <a href="index.php?c=productos&a=index" class="nav-link <?= ($activeMenu==='productos') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-box-open"></i>
+                        <p>Productos</p>
                     </a>
                 </li>
                 <li class="nav-item">
@@ -418,6 +591,27 @@ if (!empty($_SESSION['usuario_id'])) {
                     </a>
                 </li>
                 <li class="nav-item">
+                    <a href="index.php?c=produccion&a=index" class="nav-link <?= ($activeMenu==='produccion') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-industry"></i>
+                        <p>Producción</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.php?c=secado&a=index" class="nav-link <?= ($activeMenu==='secado') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-temperature-high"></i>
+                        <p>
+                            Control de Secado
+                            <?php if (!empty($__secadosListosGlobal)): ?>
+                                <span class="right badge badge-success"><?= count($__secadosListosGlobal) ?> seco<?= count($__secadosListosGlobal) > 1 ? 's' : '' ?></span>
+                            <?php elseif (!empty($__secadosActivosGlobal)): ?>
+                                <span class="right badge badge-warning"><?= count($__secadosActivosGlobal) ?></span>
+                            <?php endif; ?>
+                        </p>
+                    </a>
+                </li>
+
+                <li class="nav-header">LOGÍSTICA &amp; ANÁLISIS</li>
+                <li class="nav-item">
                     <a href="index.php?c=carguio&a=index" class="nav-link <?= ($activeMenu==='carguio') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-truck-loading"></i>
                         <p>Órdenes de Carguío</p>
@@ -426,13 +620,22 @@ if (!empty($_SESSION['usuario_id'])) {
                 <li class="nav-item">
                     <a href="index.php?c=inventario&a=index" class="nav-link <?= ($activeMenu==='inventario') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-clipboard-list"></i>
-                        <p>Inventario</p>
+                        <p>Inventario / Kardex</p>
                     </a>
                 </li>
                 <li class="nav-item">
                     <a href="index.php?c=reportes&a=index" class="nav-link <?= ($activeMenu==='reportes') ? 'active' : '' ?>">
                         <i class="nav-icon fas fa-file-pdf"></i>
                         <p>Reportes</p>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.php?c=asistente&a=index" class="nav-link <?= ($activeMenu==='asistente') ? 'active' : '' ?>">
+                        <i class="nav-icon fas fa-robot"></i>
+                        <p>
+                            Asistente IA
+                            <span class="right badge badge-info">IA</span>
+                        </p>
                     </a>
                 </li>
 

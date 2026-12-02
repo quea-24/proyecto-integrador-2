@@ -5,18 +5,24 @@ require_once __DIR__ . '/Controller.php';
 require_once __DIR__ . '/../models/MateriaPrima.php';
 require_once __DIR__ . '/../models/Producto.php';
 require_once __DIR__ . '/../models/OrdenCarguio.php';
+require_once __DIR__ . '/../models/Secado.php';
+require_once __DIR__ . '/../models/CompraMateriaPrima.php';
 
 class DashboardController extends Controller {
-    private MateriaPrima    $mpModel;
-    private Producto        $prodModel;
-    private OrdenProduccion $opModel;
-    private OrdenCarguio    $carguioModel;
+    private MateriaPrima       $mpModel;
+    private Producto           $prodModel;
+    private OrdenProduccion    $opModel;
+    private OrdenCarguio       $carguioModel;
+    private Secado             $secadoModel;
+    private CompraMateriaPrima $compraModel;
 
     public function __construct() {
         $this->mpModel      = new MateriaPrima();
         $this->prodModel    = new Producto();
         $this->opModel      = new OrdenProduccion();
         $this->carguioModel = new OrdenCarguio();
+        $this->secadoModel  = new Secado();
+        $this->compraModel  = new CompraMateriaPrima();
     }
 
     /** Vista principal del dashboard (RF-13) */
@@ -58,9 +64,17 @@ class DashboardController extends Controller {
         // KPIs de carguío y despacho del mes
         $kpisCarguio = $this->carguioModel->getKpis();
 
+        // KPIs y lotes activos de secado
+        $kpisSecado         = $this->secadoModel->getKpis();
+        $lotesSecadoActivos = $this->secadoModel->getActivos();
+
+        // KPIs de compras a proveedores del mes
+        $kpisCompras = $this->compraModel->getKpis();
+
         $this->view('dashboard/index', compact(
             'kpis', 'alertas', 'alertasProductos', 'totalAlertas',
-            'totalMp', 'totalProd', 'ultimasOrdenes', 'stockProductos', 'kpisCarguio'
+            'totalMp', 'totalProd', 'ultimasOrdenes', 'stockProductos',
+            'kpisCarguio', 'kpisSecado', 'lotesSecadoActivos', 'kpisCompras'
         ));
     }
 }

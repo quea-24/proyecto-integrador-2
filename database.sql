@@ -58,6 +58,7 @@ CREATE TABLE productos (
     precio_venta    DECIMAL(10,2)    NOT NULL DEFAULT 0,
     stock_actual    DECIMAL(10,2)    NOT NULL DEFAULT 0,
     stock_minimo    DECIMAL(10,2)    NOT NULL DEFAULT 0,
+    tiempo_secado_dias DECIMAL(6,2)  NOT NULL DEFAULT 2.00 COMMENT 'Tiempo de secado estandar en dias',
     activo          TINYINT(1)       DEFAULT 1,
     creado_en       TIMESTAMP        DEFAULT CURRENT_TIMESTAMP,
     actualizado_en  TIMESTAMP        DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
@@ -86,7 +87,7 @@ CREATE TABLE ordenes_produccion (
     cantidad_planificada DECIMAL(10,2) NOT NULL,
     cantidad_producida  DECIMAL(10,2) DEFAULT 0,
     merma               DECIMAL(10,2) DEFAULT 0,
-    estado              ENUM('planificada','en_proceso','completada','cancelada') DEFAULT 'planificada',
+    estado              ENUM('planificada','en_proceso','en_secado','completada','cancelada') DEFAULT 'planificada',
     fecha_inicio        DATE         NOT NULL,
     fecha_fin           DATE,
     observaciones       TEXT,
@@ -113,6 +114,94 @@ CREATE TABLE movimientos_inventario (
     observaciones    TEXT,
     creado_en        TIMESTAMP       DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (usuario_id) REFERENCES usuarios(id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- TABLA: casillas_secado (Casillas por Planta A y Planta B)
+-- ------------------------------------------------------------
+CREATE TABLE casillas_secado (
+    id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    planta       ENUM('A','B') NOT NULL COMMENT 'Planta A o Planta B',
+    codigo       VARCHAR(20)   NOT NULL UNIQUE,
+    nombre       VARCHAR(80)   NOT NULL,
+    capacidad_qq DECIMAL(8,2)  NOT NULL DEFAULT 20.00,
+    activa       TINYINT(1)    NOT NULL DEFAULT 1,
+    creado_en    TIMESTAMP     DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- TABLA: secado_produccion (Control de tiempo de secado de fideos)
+-- ------------------------------------------------------------
+CREATE TABLE secado_produccion (
+    id                      INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    orden_produccion_id     INT UNSIGNED  NOT NULL UNIQUE,
+    producto_id             INT UNSIGNED  NOT NULL,
+    casilla_id              INT UNSIGNED  NOT NULL,
+    tiempo_configurado_dias DECIMAL(6,2)  NOT NULL COMMENT 'Duracion de secado en dias (modificable)',
+    fecha_inicio_secado     DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    fecha_fin_estimada      DATETIME      NOT NULL,
+    fecha_fin_real          DATETIME      NULL,
+    temperatura             DECIMAL(5,2)  NULL DEFAULT 55.00 COMMENT 'Temperatura de camara en C',
+    humedad_objetivo        DECIMAL(5,2)  NULL DEFAULT 12.50 COMMENT 'Humedad objetivo %',
+    estado                  ENUM('secando','finalizado','cancelado') NOT NULL DEFAULT 'secando',
+    observaciones           TEXT          NULL,
+    usuario_id              INT UNSIGNED  NOT NULL,
+    creado_en               TIMESTAMP     DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en          TIMESTAMP     DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (orden_produccion_id) REFERENCES ordenes_produccion(id) ON DELETE CASCADE,
+    FOREIGN KEY (producto_id)         REFERENCES productos(id),
+    FOREIGN KEY (casilla_id)          REFERENCES casillas_secado(id),
+    FOREIGN KEY (usuario_id)          REFERENCES usuarios(id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- TABLA: proveedores (Proveedores de materia prima)
+-- ------------------------------------------------------------
+CREATE TABLE proveedores (
+    id             INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nombre         VARCHAR(120) NOT NULL COMMENT 'Razon social o nombre del proveedor',
+    nit_ci         VARCHAR(30)  NULL COMMENT 'NIT o Cedula de Identidad',
+    telefono       VARCHAR(30)  NULL,
+    correo         VARCHAR(100) NULL,
+    contacto       VARCHAR(100) NULL COMMENT 'Persona de contacto',
+    direccion      VARCHAR(200) NULL,
+    observaciones  TEXT         NULL,
+    activo         TINYINT(1)   NOT NULL DEFAULT 1,
+    creado_en      TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TIMESTAMP    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- TABLA: compras_materia_prima (Ingreso de compras)
+-- ------------------------------------------------------------
+CREATE TABLE compras_materia_prima (
+    id              INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    numero_compra   VARCHAR(30)  NOT NULL UNIQUE,
+    proveedor_id    INT UNSIGNED NOT NULL,
+    fecha_compra    DATE         NOT NULL,
+    numero_factura  VARCHAR(50)  NULL,
+    total_compra    DECIMAL(10,2) NOT NULL DEFAULT 0,
+    estado          ENUM('registrada','anulada') NOT NULL DEFAULT 'registrada',
+    observaciones   TEXT         NULL,
+    usuario_id      INT UNSIGNED NOT NULL,
+    creado_en       TIMESTAMP    DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en  TIMESTAMP    DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (proveedor_id) REFERENCES proveedores(id),
+    FOREIGN KEY (usuario_id)   REFERENCES usuarios(id)
+) ENGINE=InnoDB;
+
+-- ------------------------------------------------------------
+-- TABLA: compras_materia_prima_detalle
+-- ------------------------------------------------------------
+CREATE TABLE compras_materia_prima_detalle (
+    id               INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    compra_id        INT UNSIGNED  NOT NULL,
+    materia_prima_id INT UNSIGNED  NOT NULL,
+    cantidad         DECIMAL(10,2) NOT NULL,
+    precio_unitario  DECIMAL(10,2) NOT NULL,
+    subtotal         DECIMAL(10,2) NOT NULL,
+    FOREIGN KEY (compra_id)        REFERENCES compras_materia_prima(id) ON DELETE CASCADE,
+    FOREIGN KEY (materia_prima_id) REFERENCES materias_primas(id)
 ) ENGINE=InnoDB;
 
 -- ------------------------------------------------------------
@@ -169,11 +258,11 @@ CREATE TABLE log_auditoria (
 
 -- Roles
 INSERT INTO roles (nombre, permisos) VALUES
-('Administrador', '{"usuarios":["ver","crear","editar","eliminar"],"materias_primas":["ver","crear","editar","eliminar"],"productos":["ver","crear","editar","eliminar"],"produccion":["ver","crear","editar","eliminar"],"inventario":["ver","crear","editar","eliminar"],"recetas":["ver","crear","editar","eliminar"],"carguio":["ver","crear","editar","eliminar"],"reportes":["ver"]}'),
-('Jefe de Produccion', '{"materias_primas":["ver","crear","editar"],"productos":["ver","crear","editar"],"produccion":["ver","crear","editar"],"inventario":["ver","crear"],"recetas":["ver","crear","editar"],"carguio":["ver","crear"],"reportes":["ver"]}'),
-('Almacenero', '{"materias_primas":["ver","crear"],"productos":["ver","crear"],"inventario":["ver","crear"],"recetas":["ver"],"carguio":["ver","crear","editar"],"reportes":["ver"]}'),
-('Gerente', '{"materias_primas":["ver"],"productos":["ver"],"produccion":["ver"],"inventario":["ver"],"recetas":["ver"],"carguio":["ver"],"reportes":["ver"]}'),
-('Operario', '{"produccion":["ver"]}');
+('Administrador', '{"usuarios":["ver","crear","editar","eliminar"],"materias_primas":["ver","crear","editar","eliminar"],"proveedores":["ver","crear","editar","eliminar"],"compras":["ver","crear","editar","eliminar"],"productos":["ver","crear","editar","eliminar"],"produccion":["ver","crear","editar","eliminar"],"secado":["ver","crear","editar","eliminar"],"inventario":["ver","crear","editar","eliminar"],"recetas":["ver","crear","editar","eliminar"],"carguio":["ver","crear","editar","eliminar"],"reportes":["ver"]}'),
+('Jefe de Produccion', '{"materias_primas":["ver","crear","editar"],"proveedores":["ver","crear","editar"],"compras":["ver","crear"],"productos":["ver","crear","editar"],"produccion":["ver","crear","editar"],"secado":["ver","crear","editar"],"inventario":["ver","crear"],"recetas":["ver","crear","editar"],"carguio":["ver","crear"],"reportes":["ver"]}'),
+('Almacenero', '{"materias_primas":["ver","crear"],"proveedores":["ver","crear","editar"],"compras":["ver","crear","editar"],"productos":["ver","crear"],"secado":["ver"],"inventario":["ver","crear"],"recetas":["ver"],"carguio":["ver","crear","editar"],"reportes":["ver"]}'),
+('Gerente', '{"materias_primas":["ver"],"proveedores":["ver"],"compras":["ver"],"productos":["ver"],"produccion":["ver"],"secado":["ver"],"inventario":["ver"],"recetas":["ver"],"carguio":["ver"],"reportes":["ver"]}'),
+('Operario', '{"produccion":["ver"],"secado":["ver","crear","editar"]}');
 
 -- Usuario admin por defecto (password: password)
 INSERT INTO usuarios (nombre, username, password, rol_id) VALUES
@@ -182,6 +271,12 @@ INSERT INTO usuarios (nombre, username, password, rol_id) VALUES
 ('Almacen Q Diaz', 'almacen', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 3),
 ('Gerente General', 'gerente', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 4),
 ('Operario Uno', 'operario', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 5);
+
+-- Proveedores iniciales de ejemplo
+INSERT INTO proveedores (nombre, nit_ci, telefono, correo, contacto, direccion, observaciones) VALUES
+('Molino Andino S.A.',     '1023456021', '22845120', 'ventas@molinoandino.bo',  'Juan Pérez',    'Av. 6 de Marzo Km 7, El Alto', 'Proveedor principal de harina de trigo y semolada por quintal'),
+('Avícola del Altiplano',  '2048912015', '71542390', 'pedidos@avicolaalt.bo',   'María Quispe',  'Carretera a Viacha Km 12',     'Provisión semanal de huevos frescos'),
+('Envases y Plásticos LP', '3098124018', '22419870', 'comercial@envaseslp.bo',  'Luis Mamani',   'Zona Villa Dolores Calle 4',   'Fundas de 250g, 400g, 500g, 1kg y bolsas de 11.34kg');
 
 -- Materias primas base de "Q Díaz"
 INSERT INTO materias_primas (nombre, unidad, stock_actual, stock_minimo, precio_unitario) VALUES
@@ -200,18 +295,33 @@ INSERT INTO materias_primas (nombre, unidad, stock_actual, stock_minimo, precio_
 ('Bolsas 11.34kg',       'unidad',  200.00,  50.00,   2.50),
 ('Cinta de Embalaje',    'unidad',   30.00,   5.00,  12.00);
 
--- Productos terminados
-INSERT INTO productos (codigo, nombre, descripcion, unidad, precio_venta, stock_actual, stock_minimo) VALUES
-('FID-500', 'Fideo Fino 500g',      'Fideo fino en bolsa de 500g',     'bolsa', 4.50, 150.00, 50.00),
-('TAL-1KG', 'Tallarín 1kg',         'Tallarín grueso en bolsa de 1kg', 'bolsa', 8.00, 100.00, 30.00),
-('MAC-500', 'Macarrón 500g',        'Macarrón en bolsa de 500g',       'bolsa', 4.80, 80.00,  20.00),
-('FID-SOB', 'Fideo Sopa 500g',      'Fideo para sopa en bolsa 500g',   'bolsa', 4.20, 120.00, 40.00),
-('BOL-FID', 'Bolsa Fideo 11.34kg',  'Bolsa mayorista de fideo fino',   'bolsa', 95.00, 30.00,  10.00),
-('COR-400', 'Fideo Corbata 400g',   'Fideo tipo corbata en bolsa 400g','bolsa', 4.50,  60.00, 15.00),
-('LET-250', 'Fideo Letras 250g',    'Fideo en letras para sopa 250g',  'bolsa', 2.80, 200.00, 50.00),
-('LAS-500', 'Lasaña 500g',          'Láminas de lasaña 500g',          'bolsa', 9.50,  40.00, 10.00),
-('NID-400', 'Fideo Nido 400g',      'Fideo nido de sémola 400g',       'bolsa', 5.50,  70.00, 20.00),
-('CAB-250', 'Cabello de Ángel 250g','Fideo muy fino 250g',             'bolsa', 3.00, 150.00, 40.00);
+-- Casillas iniciales de secado (Planta A y Planta B)
+INSERT INTO casillas_secado (planta, codigo, nombre, capacidad_qq) VALUES
+('A', 'A-01', 'Casilla A-01', 25.00),
+('A', 'A-02', 'Casilla A-02', 25.00),
+('A', 'A-03', 'Casilla A-03', 25.00),
+('A', 'A-04', 'Casilla A-04', 25.00),
+('A', 'A-05', 'Casilla A-05', 25.00),
+('A', 'A-06', 'Casilla A-06', 25.00),
+('B', 'B-01', 'Casilla B-01', 25.00),
+('B', 'B-02', 'Casilla B-02', 25.00),
+('B', 'B-03', 'Casilla B-03', 25.00),
+('B', 'B-04', 'Casilla B-04', 25.00),
+('B', 'B-05', 'Casilla B-05', 25.00),
+('B', 'B-06', 'Casilla B-06', 25.00);
+
+-- Productos terminados (tiempo_secado_dias)
+INSERT INTO productos (codigo, nombre, descripcion, unidad, precio_venta, stock_actual, stock_minimo, tiempo_secado_dias) VALUES
+('FID-500', 'Fideo Fino 500g',      'Fideo fino en bolsa de 500g',     'bolsa', 4.50, 150.00, 50.00, 1.50),
+('TAL-1KG', 'Tallarín 1kg',         'Tallarín grueso en bolsa de 1kg', 'bolsa', 8.00, 100.00, 30.00, 2.00),
+('MAC-500', 'Macarrón 500g',        'Macarrón en bolsa de 500g',       'bolsa', 4.80, 80.00,  20.00, 2.50),
+('FID-SOB', 'Fideo Sopa 500g',      'Fideo para sopa en bolsa 500g',   'bolsa', 4.20, 120.00, 40.00, 1.50),
+('BOL-FID', 'Bolsa Fideo 11.34kg',  'Bolsa mayorista de fideo fino',   'bolsa', 95.00, 30.00,  10.00, 2.00),
+('COR-400', 'Fideo Corbata 400g',   'Fideo tipo corbata en bolsa 400g','bolsa', 4.50,  60.00, 15.00, 2.00),
+('LET-250', 'Fideo Letras 250g',    'Fideo en letras para sopa 250g',  'bolsa', 2.80, 200.00, 50.00, 1.00),
+('LAS-500', 'Lasaña 500g',          'Láminas de lasaña 500g',          'bolsa', 9.50,  40.00, 10.00, 3.00),
+('NID-400', 'Fideo Nido 400g',      'Fideo nido de sémola 400g',       'bolsa', 5.50,  70.00, 20.00, 2.00),
+('CAB-250', 'Cabello de Ángel 250g','Fideo muy fino 250g',             'bolsa', 3.00, 150.00, 40.00, 1.00);
 
 -- Fórmulas (BOM): cantidades de MP por quintal (1 qq = 50kg) de producción
 INSERT INTO formulas (producto_id, materia_prima_id, cantidad) VALUES

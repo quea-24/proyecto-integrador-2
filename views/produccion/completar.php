@@ -64,6 +64,29 @@ require_once __DIR__ . '/../layout/header.php';
                 </div>
             </div>
 
+            <?php if (!empty($secado)): ?>
+                <?php if (!empty($secado['esta_seco'])): ?>
+                    <div class="alert alert-success mb-4">
+                        <i class="fas fa-check-circle mr-2"></i>
+                        <strong>¡Fideo seco y listo!</strong> Proveniente de
+                        <strong>Planta <?= htmlspecialchars($secado['planta']) ?> · <?= htmlspecialchars($secado['casilla_codigo']) ?></strong>
+                        (<?= Secado::formatearDias((float)$secado['tiempo_configurado_dias']) ?>).
+                        Registre las bolsas obtenidas para ingresarlas a <strong>Producto Terminado</strong>.
+                    </div>
+                <?php else: ?>
+                    <div class="alert alert-warning mb-4">
+                        <i class="fas fa-hourglass-half mr-2"></i>
+                        <strong>Secado aún en curso en Planta <?= htmlspecialchars($secado['planta']) ?> · <?= htmlspecialchars($secado['casilla_codigo']) ?>:</strong>
+                        Tiempo restante:
+                        <strong data-secado-timer="<?= (int)$secado['id'] ?>"
+                                data-segundos-restantes="<?= (int)$secado['segundos_restantes'] ?>"
+                                data-total-segundos="<?= max(1, (int)round((float)$secado['tiempo_configurado_dias'] * 86400)) ?>">calculando...</strong>
+                        (Configurado: <?= Secado::formatearDias((float)$secado['tiempo_configurado_dias']) ?>).
+                        Si verificó la humedad física del fideo, puede confirmar el pase a Producto Terminado o ajustar los días en Control de Secado.
+                    </div>
+                <?php endif; ?>
+            <?php endif; ?>
+
             <form method="POST">
                 <div class="row">
                     <div class="col-md-6">

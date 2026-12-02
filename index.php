@@ -43,12 +43,16 @@ $mapa = [
     'auth'            => ['class' => 'AuthController',        'file' => 'AuthController.php'],
     'dashboard'       => ['class' => 'DashboardController',   'file' => 'DashboardController.php'],
     'materias_primas' => ['class' => 'MateriaPrimaController','file' => 'MateriaPrimaController.php'],
+    'proveedores'     => ['class' => 'ProveedorController',   'file' => 'ProveedorController.php'],
+    'compras'         => ['class' => 'CompraController',      'file' => 'CompraController.php'],
     'productos'       => ['class' => 'ProductoController',    'file' => 'MateriaPrimaController.php'], // ProductoController está definido al final de este archivo
     'produccion'      => ['class' => 'ProduccionController',  'file' => 'ProduccionController.php'],
+    'secado'          => ['class' => 'SecadoController',      'file' => 'SecadoController.php'],
     'recetas'         => ['class' => 'RecetaController',      'file' => 'RecetaController.php'],
     'carguio'         => ['class' => 'CarguioController',     'file' => 'CarguioController.php'],
     'inventario'      => ['class' => 'InventarioController',  'file' => 'InventarioController.php'],
     'reportes'        => ['class' => 'ReportesController',    'file' => 'ReportesController.php'],
+    'asistente'       => ['class' => 'AsistenteController',   'file' => 'AsistenteController.php'],
 ];
 
 if (!isset($mapa[$controller])) {

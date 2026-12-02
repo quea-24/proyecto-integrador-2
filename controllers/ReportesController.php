@@ -2,6 +2,8 @@
 // controllers/ReportesController.php
 
 require_once __DIR__ . '/Controller.php';
+require_once __DIR__ . '/../models/CompraMateriaPrima.php';
+require_once __DIR__ . '/../models/Proveedor.php';
 
 class ReportesController extends Controller {
     public function index(): void {
@@ -12,7 +14,10 @@ class ReportesController extends Controller {
             return;
         }
 
-        $this->view('reportes/index');
+        $provModel   = new Proveedor();
+        $proveedores = $provModel->getAll();
+
+        $this->view('reportes/index', compact('proveedores'));
     }
 
     public function produccion(): void {
@@ -46,5 +51,87 @@ class ReportesController extends Controller {
         ];
 
         $this->view('reportes/produccion', compact('ordenes', 'mes', 'resumen'));
+    }
+
+    /**
+     * Reporte de Compras de Materia Prima por Proveedores y Fechas (Imprimible / PDF)
+     */
+    public function compras(): void {
+        $this->requireLogin();
+        if (!$this->hasPermission('reportes', 'ver')) {
+            $this->setFlash('danger', 'No tiene permiso para ver reportes.');
+            $this->redirect('index.php?c=dashboard&a=index');
+            return;
+        }
+
+        $desde       = $_GET['desde'] ?? date('Y-m-01');
+        $hasta       = $_GET['hasta'] ?? date('Y-m-d');
+        $proveedorId = !empty($_GET['proveedor_id']) ? (int)$_GET['proveedor_id'] : null;
+
+        $compraModel = new CompraMateriaPrima();
+        $provModel   = new Proveedor();
+
+        $reporte            = $compraModel->getReporteCompras($desde, $hasta, $proveedorId);
+        $compras            = $reporte['compras'];
+        $resumenProveedores = $reporte['resumenProveedores'];
+        $resumen            = $reporte['resumen'];
+        $proveedores        = $provModel->getAll();
+
+        $proveedorSeleccionado = null;
+        if ($proveedorId) {
+            $proveedorSeleccionado = $provModel->findById($proveedorId);
+        }
+
+        $this->view('reportes/compras', compact(
+            'compras',
+            'resumenProveedores',
+            'resumen',
+            'desde',
+            'hasta',
+            'proveedorId',
+            'proveedorSeleccionado',
+            'proveedores'
+        ));
+    }
+
+    /**
+     * Exportar Reporte de Compras a Excel (CSV)
+     */
+    public function comprasCsv(): void {
+        $this->requireLogin();
+        if (!$this->hasPermission('reportes', 'ver')) {
+            $this->redirect('index.php?c=dashboard&a=index');
+            return;
+        }
+
+        $desde       = $_GET['desde'] ?? date('Y-m-01');
+        $hasta       = $_GET['hasta'] ?? date('Y-m-d');
+        $proveedorId = !empty($_GET['proveedor_id']) ? (int)$_GET['proveedor_id'] : null;
+
+        $compraModel = new CompraMateriaPrima();
+        $reporte     = $compraModel->getReporteCompras($desde, $hasta, $proveedorId);
+
+        header('Content-Type: text/csv; charset=UTF-8');
+        header("Content-Disposition: attachment; filename=\"reporte_compras_{$desde}_a_{$hasta}.csv\"");
+
+        $out = fopen('php://output', 'w');
+        fwrite($out, "\xEF\xBB\xBF"); // BOM UTF-8 para Excel
+        fputcsv($out, ['N° Compra', 'Fecha Compra', 'Proveedor', 'NIT/CI', 'Factura', 'Insumos Comprados', 'Total (Bs)', 'Estado', 'Registrado Por'], ';');
+
+        foreach ($reporte['compras'] as $c) {
+            fputcsv($out, [
+                $c['numero_compra'],
+                $c['fecha_compra'],
+                $c['proveedor_nombre'],
+                $c['proveedor_nit'] ?? '',
+                $c['numero_factura'] ?? '',
+                $c['detalle_resumen'] ?? '',
+                number_format((float)$c['total_compra'], 2, '.', ''),
+                strtoupper($c['estado']),
+                $c['responsable'],
+            ], ';');
+        }
+        fclose($out);
+        exit;
     }
 }

@@ -10,6 +10,9 @@ require_once __DIR__ . '/../layout/header.php';
                 <h1 class="m-0"><i class="fas fa-seedling mr-2" style="color:#4e73df"></i> Materias Primas</h1>
             </div>
             <div class="col-sm-6 text-right">
+                <a href="index.php?c=compras&a=create" class="btn btn-success mr-1">
+                    <i class="fas fa-cart-plus mr-1"></i> Registrar Compra
+                </a>
                 <a href="index.php?c=materias_primas&a=create" class="btn btn-primary">
                     <i class="fas fa-plus mr-1"></i> Nueva Materia Prima
                 </a>

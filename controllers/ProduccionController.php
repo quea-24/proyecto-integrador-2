@@ -6,6 +6,7 @@ require_once __DIR__ . '/Controller.php';
 // MovimientoInventario y OrdenProduccion están definidas en Producto.php
 require_once __DIR__ . '/../models/MateriaPrima.php';
 require_once __DIR__ . '/../models/Producto.php';
+require_once __DIR__ . '/../models/Secado.php';
 
 class ProduccionController extends Controller
 {
@@ -13,13 +14,15 @@ class ProduccionController extends Controller
     private Producto             $prodModel;
     private MateriaPrima         $mpModel;
     private MovimientoInventario $movModel;
+    private Secado               $secadoModel;
 
     public function __construct()
     {
-        $this->model     = new OrdenProduccion();
-        $this->prodModel = new Producto();
-        $this->mpModel   = new MateriaPrima();
-        $this->movModel  = new MovimientoInventario();
+        $this->model       = new OrdenProduccion();
+        $this->prodModel   = new Producto();
+        $this->mpModel     = new MateriaPrima();
+        $this->movModel    = new MovimientoInventario();
+        $this->secadoModel = new Secado();
     }
 
     /* =====================================================
@@ -28,8 +31,9 @@ class ProduccionController extends Controller
     public function index(): void
     {
         $this->requireLogin();
-        $ordenes = $this->model->getAll();
-        $this->view('produccion/index', compact('ordenes'));
+        $ordenes             = $this->model->getAll();
+        $casillasDisponibles = $this->secadoModel->getCasillasDisponibles();
+        $this->view('produccion/index', compact('ordenes', 'casillasDisponibles'));
     }
 
     /* =====================================================
@@ -40,6 +44,10 @@ class ProduccionController extends Controller
         $this->requireLogin();
 
         $productos = $this->prodModel->getAll();
+        $formulasMap = [];
+        foreach ($productos as $p) {
+            $formulasMap[$p['id']] = $this->prodModel->getFormula((int)$p['id']);
+        }
         $error     = '';
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -61,7 +69,7 @@ class ProduccionController extends Controller
                     foreach ($formula as $item) {
                         $necesario = $item['cantidad'] * $cantidadPlanificada;
                         if ($item['stock_actual'] < $necesario) {
-                            $faltantes[] = "{$item['mp_nombre']} (necesita $necesario {$item['unidad']}, hay {$item['stock_actual']})";
+                            $faltantes[] = "{$item['mp_nombre']} (necesita " . number_format($necesario, 2) . " {$item['unidad']}, hay " . number_format((float)$item['stock_actual'], 2) . ")";
                         }
                     }
 
@@ -91,7 +99,7 @@ class ProduccionController extends Controller
             }
         }
 
-        $this->view('produccion/create', compact('productos', 'error'));
+        $this->view('produccion/create', compact('productos', 'formulasMap', 'error'));
     }
 
     /* =====================================================
@@ -164,9 +172,17 @@ class ProduccionController extends Controller
         $id    = (int)($_GET['id'] ?? 0);
         $orden = $this->model->findById($id);
 
-        if (!$orden || $orden['estado'] !== 'en_proceso') {
-            $this->setFlash('danger', 'Orden inválida o no está en proceso.');
+        // Regla obligatoria: NO puede pasar directo a Producto Terminado sin haber pasado por Secado
+        if (!$orden || $orden['estado'] !== 'en_secado') {
+            $this->setFlash('danger', 'No puede pasar directo a Producto Terminado sin haber pasado primero por el módulo de Secado.');
             $this->redirect('index.php?c=produccion&a=index');
+            return;
+        }
+
+        $secado = $this->secadoModel->findByOrdenId($id);
+        if (!$secado || $secado['estado'] !== 'secando') {
+            $this->setFlash('danger', 'Esta orden debe tener un proceso de secado registrado en una casilla antes de pasar a Producto Terminado.');
+            $this->redirect('index.php?c=secado&a=index');
             return;
         }
 
@@ -185,6 +201,9 @@ class ProduccionController extends Controller
                 $ok = $this->model->completar($id, $cantidadProducida, $merma);
 
                 if ($ok) {
+                    // Finalizar lote de secado si la orden estaba en secado
+                    $this->secadoModel->marcarFinalizadoPorOrden($id);
+
                     // Ingresar producto terminado al inventario
                     $this->movModel->registrar(
                         'producto',
@@ -199,7 +218,7 @@ class ProduccionController extends Controller
 
                     $this->logAuditoria('COMPLETAR', 'produccion',
                         "Orden {$orden['numero_orden']} completada — producido: $cantidadProducida, merma: $merma");
-                    $this->setFlash('success', 'Producción completada correctamente.');
+                    $this->setFlash('success', 'Producción completada y stock pasado a Producto Terminado.');
                     $this->redirect('index.php?c=produccion&a=index');
                     return;
                 } else {
@@ -208,7 +227,7 @@ class ProduccionController extends Controller
             }
         }
 
-        $this->view('produccion/completar', compact('orden', 'error'));
+        $this->view('produccion/completar', compact('orden', 'secado', 'error'));
     }
 
     /* =====================================================
@@ -233,6 +252,7 @@ class ProduccionController extends Controller
             return;
         }
 
+        $this->secadoModel->cancelarPorOrden($id);
         $this->model->update($id, ['estado' => 'cancelada']);
         $this->logAuditoria('CANCELAR', 'produccion', "Orden {$orden['numero_orden']} cancelada");
         $this->setFlash('warning', "Orden {$orden['numero_orden']} cancelada.");

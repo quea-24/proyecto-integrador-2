@@ -27,7 +27,7 @@ class Producto extends Model {
             "SELECT f.*, mp.nombre AS mp_nombre, mp.unidad, mp.stock_actual
              FROM formulas f
              JOIN materias_primas mp ON f.materia_prima_id = mp.id
-             WHERE f.producto_id = ?"
+             WHERE f.producto_id = ? AND mp.activo = 1"
         );
         $stmt->execute([$productoId]);
         return $stmt->fetchAll();
@@ -67,22 +67,52 @@ class OrdenProduccion extends Model {
 
     public function getAll(string $extra = ''): array {
         return $this->db->query(
-            "SELECT op.*, p.nombre AS producto, p.unidad,
-                    u.nombre AS operador
+            "SELECT op.*, p.nombre AS producto, p.unidad, p.tiempo_secado_dias,
+                    u.nombre AS operador,
+                    sp.id AS secado_id,
+                    sp.casilla_id,
+                    cs.codigo AS casilla_codigo,
+                    cs.nombre AS casilla_nombre,
+                    cs.planta AS secado_planta,
+                    sp.tiempo_configurado_dias AS secado_tiempo_dias,
+                    sp.fecha_inicio_secado,
+                    sp.fecha_fin_estimada,
+                    sp.temperatura AS secado_temperatura,
+                    sp.humedad_objetivo AS secado_humedad,
+                    sp.estado AS secado_estado,
+                    TIMESTAMPDIFF(SECOND, NOW(), sp.fecha_fin_estimada) AS secado_segundos_restantes,
+                    (sp.estado = 'secando' AND sp.fecha_fin_estimada <= NOW()) AS secado_listo
              FROM ordenes_produccion op
              JOIN productos p ON op.producto_id = p.id
              JOIN usuarios  u ON op.usuario_id  = u.id
+             LEFT JOIN secado_produccion sp ON sp.orden_produccion_id = op.id
+             LEFT JOIN casillas_secado cs   ON sp.casilla_id = cs.id
              ORDER BY op.id DESC"
         )->fetchAll();
     }
 
     public function findById(int $id): array|false {
         $stmt = $this->db->prepare(
-            "SELECT op.*, p.nombre AS producto, p.unidad,
-                    u.nombre AS operador
+            "SELECT op.*, p.nombre AS producto, p.unidad, p.tiempo_secado_dias,
+                    u.nombre AS operador,
+                    sp.id AS secado_id,
+                    sp.casilla_id,
+                    cs.codigo AS casilla_codigo,
+                    cs.nombre AS casilla_nombre,
+                    cs.planta AS secado_planta,
+                    sp.tiempo_configurado_dias AS secado_tiempo_dias,
+                    sp.fecha_inicio_secado,
+                    sp.fecha_fin_estimada,
+                    sp.temperatura AS secado_temperatura,
+                    sp.humedad_objetivo AS secado_humedad,
+                    sp.estado AS secado_estado,
+                    TIMESTAMPDIFF(SECOND, NOW(), sp.fecha_fin_estimada) AS secado_segundos_restantes,
+                    (sp.estado = 'secando' AND sp.fecha_fin_estimada <= NOW()) AS secado_listo
              FROM ordenes_produccion op
              JOIN productos p ON op.producto_id = p.id
              JOIN usuarios  u ON op.usuario_id  = u.id
+             LEFT JOIN secado_produccion sp ON sp.orden_produccion_id = op.id
+             LEFT JOIN casillas_secado cs   ON sp.casilla_id = cs.id
              WHERE op.id = ?"
         );
         $stmt->execute([$id]);
@@ -118,6 +148,7 @@ class OrdenProduccion extends Model {
                 SUM(CASE WHEN estado = 'completada' THEN 1 ELSE 0 END) AS completadas,
                 SUM(CASE WHEN estado = 'planificada' THEN 1 ELSE 0 END) AS planificadas,
                 SUM(CASE WHEN estado = 'en_proceso'  THEN 1 ELSE 0 END) AS en_proceso,
+                SUM(CASE WHEN estado = 'en_secado'   THEN 1 ELSE 0 END) AS en_secado,
                 COALESCE(SUM(cantidad_producida), 0) AS total_producido_kg,
                 COALESCE(SUM(cantidad_producida), 0) AS total_producido_qq,
                 COALESCE(SUM(merma), 0) AS total_merma_kg,
