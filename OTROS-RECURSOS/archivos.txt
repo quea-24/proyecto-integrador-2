@@ -1,0 +1,3 @@
+Asana:https://app.asana.com/1/1219795167037257/project/1220882837594690/board/1220882809561237 
+Jira:https://d63194515.atlassian.net/jira/software/projects/KAN/list?jql=project+%3D+KAN+ORDER+BY+cf%5B1001
+9%5D+ASC&atlOrigin=eyJpIjoiNTQzMGQ4MTZjYjNlNGYwYTkwMWNmM2NkZWZkODE1ZTAiLCJwIjoiaiJ9 
